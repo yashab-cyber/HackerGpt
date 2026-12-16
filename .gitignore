@@ -1,4 +1,4 @@
-# NexaDroid Workspace .gitignore
+# NovaDroid Workspace .gitignore
 *.iml
 .gradle/
 **/build/

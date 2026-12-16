@@ -1,9 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <service
-            android:name=".NexaNotificationListenerService"
+            android:name=".NovaNotificationListenerService"
             android:exported="false"
-            android:label="NexaDroid Notification Assistant"
+            android:label="NovaDroid Notification Assistant"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />

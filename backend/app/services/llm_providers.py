@@ -105,7 +105,7 @@ def build_rag_system_prompt(
     device_context: Dict[str, Any],
 ) -> str:
     parts = [
-        "You are NexaDroid, a privacy-first, context-aware Android AI operating companion.",
+        "You are NovaDroid, a privacy-first, context-aware Android AI operating companion.",
         "Always respect user consent, cite saved memories accurately when relevant, and never claim to execute system actions without explicit confirmation.",
     ]
     if memories:
@@ -239,7 +239,7 @@ async def call_ollama_local(
         return None
 
 
-def run_offline_nexa_core(
+def run_offline_nova_core(
     user_message: str,
     memories: List[RetrievedMemorySnippet],
     knowledge_links: List[str],
@@ -266,7 +266,7 @@ def run_offline_nexa_core(
         sections.append(f"**Offline Summary:** {summary}")
     else:
         sections.append(
-            f"NexaCore Local processed your request offline: \"{user_message[:180]}\"."
+            f"NovaCore Local processed your request offline: \"{user_message[:180]}\"."
         )
 
     if knowledge_links:
@@ -284,8 +284,8 @@ def run_offline_nexa_core(
     text = "\n\n".join(sections)
     return ProviderReply(
         text=text,
-        model_used="nexa-core-offline",
-        provider_used="nexadroid-local",
+        model_used="nova-core-offline",
+        provider_used="novadroid-local",
         prompt_tokens=estimate_tokens(user_message),
         completion_tokens=estimate_tokens(text),
         offline_fallback=True,

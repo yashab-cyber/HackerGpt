@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.security"
+    namespace = "com.novadroid.security"
     compileSdk = 34
 
     defaultConfig {

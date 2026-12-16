@@ -13,7 +13,7 @@ async def test_health_and_model_registry(api_client):
     assert models.status_code == 200
     items = models.json()
     assert len(items) >= 6
-    assert any(m["id"] == "nexa-core-offline" and m["is_downloaded"] for m in items)
+    assert any(m["id"] == "nova-core-offline" and m["is_downloaded"] for m in items)
 
     switched = await api_client.post("/api/v1/models/switch", json={"model_id": "gemini-2.0-flash"})
     assert switched.status_code == 200
@@ -64,7 +64,7 @@ async def test_memory_crud_semantic_search_knowledge_graph_and_rag_chat(api_clie
     assert chat_resp.status_code == 200
     chat = chat_resp.json()
     assert chat["route_target"] == "local"
-    assert chat["model_used"] == "nexa-core-offline"
+    assert chat["model_used"] == "nova-core-offline"
     assert "Project Atlas" in chat["reply"]
     assert len(chat["retrieved_memories"]) >= 1
     assert any(a["action_type"] == "launch_website" for a in chat["proposed_actions"])
@@ -135,7 +135,7 @@ async def test_screen_consent_gate_and_automation_confirmation_gate(api_client):
 async def test_projects_dashboard_and_privacy_wipe(api_client):
     proj = await api_client.post(
         "/api/v1/projects",
-        json={"name": "NexaDroid Launch", "description": "Release prep", "priority": "high"},
+        json={"name": "NovaDroid Launch", "description": "Release prep", "priority": "high"},
     )
     assert proj.status_code == 201
     pid = proj.json()["id"]
@@ -160,7 +160,7 @@ async def test_projects_dashboard_and_privacy_wipe(api_client):
 
     wipe = await api_client.post(
         "/api/v1/system/wipe",
-        json={"confirm_phrase": "DELETE_ALL_NEXADROID_DATA"},
+        json={"confirm_phrase": "DELETE_ALL_NOVADROID_DATA"},
     )
     assert wipe.status_code == 200
     assert wipe.json()["wiped"] is True

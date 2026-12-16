@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.database"
+    namespace = "com.novadroid.database"
     compileSdk = 34
 
     defaultConfig {

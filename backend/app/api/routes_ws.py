@@ -16,7 +16,7 @@ router = APIRouter(tags=["websocket"])
 @router.websocket("/ws/assistant")
 async def assistant_websocket(ws: WebSocket) -> None:
     settings = get_settings()
-    expected = settings.nexadroid_api_token.strip()
+    expected = settings.novadroid_api_token.strip()
     if expected:
         token = ws.query_params.get("token", "")
         if token != expected:
@@ -24,7 +24,7 @@ async def assistant_websocket(ws: WebSocket) -> None:
             return
 
     await ws_hub.connect(ws)
-    await ws_hub.send_event(ws, "connected", {"status": "ready", "service": "NexaDroid"})
+    await ws_hub.send_event(ws, "connected", {"status": "ready", "service": "NovaDroid"})
 
     try:
         while True:

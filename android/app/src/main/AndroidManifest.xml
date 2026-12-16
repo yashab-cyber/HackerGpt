@@ -16,13 +16,13 @@
     </queries>
 
     <application
-        android:name=".NexaDroidApp"
+        android:name=".NovaDroidApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.NexaDroid"
+        android:theme="@style/Theme.NovaDroid"
         android:usesCleartextTraffic="true">
 
         <activity

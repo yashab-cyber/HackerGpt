@@ -12,18 +12,18 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "NexaDroid Backend API"
+    app_name: str = "NovaDroid Backend API"
     app_version: str = "1.0.0"
     environment: str = "development"
     host: str = "0.0.0.0"
     port: int = 8000
 
-    # Supports PostgreSQL (postgresql+asyncpg://user:pass@host:5432/nexadroid)
-    # or zero-config local SQLite (sqlite+aiosqlite:///./nexadroid.db)
-    database_url: str = "sqlite+aiosqlite:///./nexadroid.db"
+    # Supports PostgreSQL (postgresql+asyncpg://user:pass@host:5432/novadroid)
+    # or zero-config local SQLite (sqlite+aiosqlite:///./novadroid.db)
+    database_url: str = "sqlite+aiosqlite:///./novadroid.db"
 
     # Optional static API token for authenticating mobile clients
-    nexadroid_api_token: str = ""
+    novadroid_api_token: str = ""
     cors_origins: List[str] = ["*"]
 
     # Cloud LLM provider keys (optional; offline mode works without them)

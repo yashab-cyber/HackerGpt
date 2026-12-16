@@ -1,4 +1,4 @@
-"""WebSocket streaming tests for NexaDroid backend."""
+"""WebSocket streaming tests for NovaDroid backend."""
 
 import pytest
 from starlette.testclient import TestClient
@@ -10,7 +10,7 @@ from app.main import create_app
 def test_websocket_ping_and_streaming_chat(tmp_path, monkeypatch):
     db_file = tmp_path / "ws_test.db"
     monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{db_file}")
-    monkeypatch.setenv("NEXADROID_API_TOKEN", "")
+    monkeypatch.setenv("NOVADROID_API_TOKEN", "")
     get_settings.cache_clear()
 
     app = create_app()

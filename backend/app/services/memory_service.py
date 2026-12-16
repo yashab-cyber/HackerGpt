@@ -332,7 +332,7 @@ async def get_knowledge_graph(db: AsyncSession, limit: int = 120) -> KnowledgeGr
 
 async def export_memories_markdown(db: AsyncSession) -> str:
     memories = await list_memories(db, limit=1000)
-    lines = ["# NexaDroid Personal Memory Export", ""]
+    lines = ["# NovaDroid Personal Memory Export", ""]
     for mem in memories:
         lines.append(f"## {mem.title} ({mem.layer} / {mem.category})")
         lines.append(f"- **Importance**: {mem.importance:.2f} | **Pinned**: {mem.pinned}")

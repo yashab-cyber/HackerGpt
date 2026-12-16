@@ -1,1 +1,1 @@
-"""NexaDroid FastAPI Backend Package."""
+"""NovaDroid FastAPI Backend Package."""

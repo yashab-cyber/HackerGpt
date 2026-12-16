@@ -1,18 +1,18 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: nexadroid-postgres
+    container_name: novadroid-postgres
     environment:
-      POSTGRES_DB: nexadroid
-      POSTGRES_USER: nexadroid
-      POSTGRES_PASSWORD: nexadroid_secret
+      POSTGRES_DB: novadroid
+      POSTGRES_USER: novadroid
+      POSTGRES_PASSWORD: novadroid_secret
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./backend/app/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nexadroid -d nexadroid"]
+      test: ["CMD-SHELL", "pg_isready -U novadroid -d novadroid"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -21,9 +21,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: nexadroid-backend
+    container_name: novadroid-backend
     environment:
-      DATABASE_URL: postgresql+asyncpg://nexadroid:nexadroid_secret@postgres:5432/nexadroid
+      DATABASE_URL: postgresql+asyncpg://novadroid:novadroid_secret@postgres:5432/novadroid
       OLLAMA_BASE_URL: http://host.docker.internal:11434
       ALLOW_CLOUD_SCREEN_ANALYSIS: "false"
     ports:

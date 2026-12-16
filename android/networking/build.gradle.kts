@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.networking"
+    namespace = "com.novadroid.networking"
     compileSdk = 34
 
     defaultConfig {

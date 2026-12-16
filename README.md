@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="website/assets/logo.png" alt="NexaDroid Logo" width="140" />
+<img src="website/assets/logo.png" alt="NovaDroid Logo" width="140" />
 
-# NexaDroid
+# NovaDroid
 
 ### Next-Generation Privacy-First Android AI Operating Companion
 
-[![Release](https://img.shields.io/github/v/release/yashab-cyber/NexaDroid?style=for-the-badge&color=38BDF8)](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0)
-[![Website](https://img.shields.io/badge/Website-nexadroid.online-34D399?style=for-the-badge)](https://nexadroid.online)
+[![Release](https://img.shields.io/github/v/release/yashab-cyber/NovaDroid?style=for-the-badge&color=38BDF8)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0)
+[![Website](https://img.shields.io/badge/Website-Live%20Demo-34D399?style=for-the-badge)](https://yashab-cyber.github.io/NovaDroid/)
 [![Android](https://img.shields.io/badge/Android-API%2026%2B%20%7C%20Kotlin%20%26%20Compose-818CF8?style=for-the-badge)](android/)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20PostgreSQL-0284C7?style=for-the-badge)](backend/)
 [![X](https://img.shields.io/badge/X-@yashabcyber-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yashabcyber)
 
-**[Live Website](https://nexadroid.online) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber)](https://x.com/yashabcyber)**
+**[Live Website](https://yashab-cyber.github.io/NovaDroid/) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber)](https://x.com/yashabcyber)**
 
 </div>
 
@@ -37,7 +37,7 @@
 
 ## Vision
 
-**NexaDroid** transforms an Android smartphone into a context-aware, privacy-respecting personal computing environment. Unlike stateless chatbots, NexaDroid combines:
+**NovaDroid** transforms an Android smartphone into a context-aware, privacy-respecting personal computing environment. Unlike stateless chatbots, NovaDroid combines:
 
 - **On-device and cloud AI intelligence** with automatic offline fallback.
 - **Persistent multi-layer personal memory** backed by vector semantic search and a Knowledge Graph.
@@ -50,7 +50,7 @@
 
 | Subsystem | What It Delivers |
 | --- | --- |
-| **Hybrid AI Engine** | Routes requests across built-in offline `NexaCore`, local GGUF/Ollama models (`Qwen 2.5`, `Llama 3.2`, `Gemma 2`), and cloud providers (`OpenAI`, `Anthropic`, `Gemini`, or FastAPI Proxy) based on complexity, privacy flags, connectivity, and routing policy (`AUTO`, `LOCAL_ONLY`, `CLOUD_PREFERRED`, `OFFLINE`). |
+| **Hybrid AI Engine** | Routes requests across built-in offline `NovaCore`, local GGUF/Ollama models (`Qwen 2.5`, `Llama 3.2`, `Gemma 2`), and cloud providers (`OpenAI`, `Anthropic`, `Gemini`, or FastAPI Proxy) based on complexity, privacy flags, connectivity, and routing policy (`AUTO`, `LOCAL_ONLY`, `CLOUD_PREFERRED`, `OFFLINE`). |
 | **3-Layer Personal Memory** | **Short-Term** rolling session context (24h TTL), **Long-Term** pinned/encrypted memories, and an entity-relation **Knowledge Graph** (`person`, `project`, `topic`, `url`) indexed with 128-dim normalized dense embeddings. Supports Markdown & JSON export. |
 | **Screen Intelligence** | On-demand foreground `MediaProjection` screenshot OCR (ML Kit), gallery screenshot OCR, and password-safe `AccessibilityService` UI tree analysis. Extracts URLs, emails, dates, and currency amounts with one-tap selective saving to Memory. |
 | **Android Automation Engine** | Executes user-confirmed intents: open installed apps, navigate Android Settings, schedule WorkManager notification reminders, launch websites, copy/share text, open prefilled SMS drafts, inspect/dismiss notifications, and run sequential multi-step `WorkflowPlan` routines. |
@@ -61,7 +61,7 @@
 
 ## 8 Production UI Screens
 
-Designed with a minimalist **Obsidian Neural** (dark) and **Luminous Quartz** (light) Material 3 system featuring adaptive `NavigationBar` / `NavigationRail`, an interactive **3-step Onboarding experience**, and custom `NexaDroidLogo` / `NeuralPulseOrb` branding:
+Designed with a minimalist **Obsidian Neural** (dark) and **Luminous Quartz** (light) Material 3 system featuring adaptive `NavigationBar` / `NavigationRail`, an interactive **3-step Onboarding experience**, and custom `NovaDroidLogo` / `NeuralPulseOrb` branding:
 
 1. **Home / AI Chat** — Hybrid routing badges, RAG memory citations, inline confirmation cards, voice input, TTS barge-in, and per-turn strict local privacy lock.
 2. **Memory Center** — All / Long-Term / Short-Term / interactive `KnowledgeGraphCanvas` tabs, semantic search, create/edit/pin/delete, and Markdown/JSON export.
@@ -98,16 +98,16 @@ flowchart LR
 │   ├── app/                        # Application entry, adaptive shell, Onboarding, Chat, Memory, Screen, Automation
 │   ├── core/                       # Immutable domain models, DispatcherProvider, AppResult, TextUtils
 │   ├── security/                   # CryptoManager (AES-256-GCM), SecureCredentialStore, PrivacyPolicyGuard, PermissionAuditor
-│   ├── database/                   # Room NexaDatabase (10 entities/DAOs), NexaPreferencesDataStore, LocalDataWiper
-│   ├── networking/                 # ConnectivityMonitor, CloudApiClients, NexaBackendClient (REST + WebSocket)
+│   ├── database/                   # Room NovaDatabase (10 entities/DAOs), NovaPreferencesDataStore, LocalDataWiper
+│   ├── networking/                 # ConnectivityMonitor, CloudApiClients, NovaBackendClient (REST + WebSocket)
 │   ├── local-models/               # LocalModelRegistry, ModelDownloadManager, LocalInferenceEngine
 │   ├── cloud-ai/                   # CloudAiOrchestrator (OpenAI, Anthropic, Gemini, Backend Proxy)
 │   ├── ai-engine/                  # HybridAiRouter, IntentActionParser
 │   ├── memory/                     # EmbeddingEngine, KnowledgeGraphEngine, MemoryRepository
-│   ├── screen-intelligence/        # ScreenCaptureService, NexaAccessibilityService, ScreenIntelligenceEngine
-│   ├── automation/                 # AutomationEngine, ReminderWorker, NexaNotificationListenerService
+│   ├── screen-intelligence/        # ScreenCaptureService, NovaAccessibilityService, ScreenIntelligenceEngine
+│   ├── automation/                 # AutomationEngine, ReminderWorker, NovaNotificationListenerService
 │   ├── voice/                      # SpeechToTextManager, TextToSpeechManager, VoiceConversationController
-│   ├── ui-components/              # NexaDroidTheme, NexaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, KnowledgeGraphCanvas
+│   ├── ui-components/              # NovaDroidTheme, NovaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, KnowledgeGraphCanvas
 │   └── feature-settings/           # AI Model Manager, Project & Task Manager, Settings & Privacy, System Activity Dashboard
 ├── backend/                        # Python FastAPI service, REST + WebSocket hub, SQLAlchemy ORM, PostgreSQL DDL & pytest suite
 ├── website/                        # Public showcase website (GitHub Pages) + brand logo (website/assets/logo.png)
@@ -121,12 +121,12 @@ flowchart LR
 ## Quick Start
 
 ### 1. Install Android APK (Fastest)
-Download `app-debug.apk` directly from the **[NexaDroid v1.0.0 Release](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0)** on an Android 8.0+ (`API 26+`) device.
+Download `app-debug.apk` directly from the **[NovaDroid v1.0.0 Release](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0)** on an Android 8.0+ (`API 26+`) device.
 
 ### 2. Open & Build in Android Studio
 ```bash
-git clone https://github.com/yashab-cyber/NexaDroid.git
-cd NexaDroid/android
+git clone https://github.com/yashab-cyber/NovaDroid.git
+cd NovaDroid/android
 ./gradlew testDebugUnitTest assembleDebug
 ```
 Or open the `android/` directory directly in **Android Studio** and run the `app` configuration (`minSdk 26`, `targetSdk 34`).
@@ -167,7 +167,7 @@ In the Android app under **Settings & Privacy**, set Backend URL to `http://10.0
 ## Security & Privacy Guarantees
 
 - **Zero Covert Screen Capture**: `ScreenCaptureService` activates only on explicit user action with a visible OS foreground notification.
-- **No Password Inspection**: `NexaAccessibilityService` discards password nodes (`isPassword == true`) and never persists screen text automatically.
+- **No Password Inspection**: `NovaAccessibilityService` discards password nodes (`isPassword == true`) and never persists screen text automatically.
 - **Confirmation-Gated Actions**: Sensitive automation actions require explicit confirmation in `ActionConfirmationDialog` and cannot execute without authorization.
 - **Local-First Defaults**: Cloud screen analysis is disabled (`false`) by default; sensitive memories and API keys are AES-256 encrypted locally.
 
@@ -187,4 +187,4 @@ In the Android app under **Settings & Privacy**, set Backend URL to `http://10.0
 
 - **Creator**: [Yashab Alam (`yashab-cyber`)](https://github.com/yashab-cyber)
 - **X (Twitter)**: [@yashabcyber](https://x.com/yashabcyber)
-- **Website**: [https://nexadroid.online](https://nexadroid.online)
+- **Website**: [https://yashab-cyber.github.io/NovaDroid/](https://yashab-cyber.github.io/NovaDroid/)

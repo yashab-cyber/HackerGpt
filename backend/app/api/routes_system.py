@@ -61,10 +61,10 @@ async def wipe_all_data_endpoint(
     payload: WipeRequest,
     db: AsyncSession = Depends(get_db),
 ) -> dict:
-    if payload.confirm_phrase != "DELETE_ALL_NEXADROID_DATA":
+    if payload.confirm_phrase != "DELETE_ALL_NOVADROID_DATA":
         raise HTTPException(
             status_code=400,
-            detail="Confirmation phrase must equal 'DELETE_ALL_NEXADROID_DATA'.",
+            detail="Confirmation phrase must equal 'DELETE_ALL_NOVADROID_DATA'.",
         )
     deleted_counts = await delete_all_local_data(db)
     return {"wiped": True, "deleted_counts": deleted_counts}

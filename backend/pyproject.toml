@@ -1,7 +1,7 @@
 [project]
-name = "nexadroid-backend"
+name = "novadroid-backend"
 version = "1.0.0"
-description = "NexaDroid Hybrid AI Companion FastAPI Backend"
+description = "NovaDroid Hybrid AI Companion FastAPI Backend"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]

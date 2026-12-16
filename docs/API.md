@@ -1,8 +1,8 @@
-# NexaDroid Backend REST & WebSocket API Reference
+# NovaDroid Backend REST & WebSocket API Reference
 
 Base URL (local default): `http://localhost:8000` (Android emulator: `http://10.0.2.2:8000`)
 
-If `NEXADROID_API_TOKEN` is set, include header:
+If `NOVADROID_API_TOKEN` is set, include header:
 `Authorization: Bearer <token>`
 
 ## Endpoints
@@ -43,9 +43,9 @@ If `NEXADROID_API_TOKEN` is set, include header:
 
 ### System Dashboard & Data Wipe
 - `GET /api/v1/system/dashboard` — Entity counts and recent AI telemetry events.
-- `POST /api/v1/system/wipe` — Requires `{"confirm_phrase": "DELETE_ALL_NEXADROID_DATA"}`; deletes all user data across tables.
+- `POST /api/v1/system/wipe` — Requires `{"confirm_phrase": "DELETE_ALL_NOVADROID_DATA"}`; deletes all user data across tables.
 
 ### Real-Time WebSocket
-- `WS /ws/assistant` (pass `?token=<token>` if `NEXADROID_API_TOKEN` is enabled)
+- `WS /ws/assistant` (pass `?token=<token>` if `NOVADROID_API_TOKEN` is enabled)
   - Send `{"type": "ping"}` -> receives `{"event": "pong", "data": {"ok": true}}`
   - Send `{"type": "chat", "payload": { ...ChatRequest... }}` -> streams `chat_chunk` events followed by `chat_done`.

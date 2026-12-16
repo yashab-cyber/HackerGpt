@@ -1,4 +1,4 @@
-"""Database package for NexaDroid backend."""
+"""Database package for NovaDroid backend."""
 
 from .database import Base, get_db, init_db, reset_engine
 from .models import (

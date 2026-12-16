@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.automation"
+    namespace = "com.novadroid.automation"
     compileSdk = 34
 
     defaultConfig {

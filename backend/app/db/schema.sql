@@ -1,4 +1,4 @@
--- NexaDroid Production PostgreSQL Schema
+-- NovaDroid Production PostgreSQL Schema
 -- Compatible with PostgreSQL 15+ (and optional pgvector extension)
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS chat_messages (
     conversation_id VARCHAR(64) NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
     role VARCHAR(24) NOT NULL CHECK (role IN ('user', 'assistant', 'system')),
     content TEXT NOT NULL,
-    model_used VARCHAR(128) NOT NULL DEFAULT 'offline-nexa-core',
+    model_used VARCHAR(128) NOT NULL DEFAULT 'offline-nova-core',
     route_target VARCHAR(32) NOT NULL DEFAULT 'local',
     memory_ids_json TEXT NOT NULL DEFAULT '[]',
     proposed_actions_json TEXT NOT NULL DEFAULT '[]',

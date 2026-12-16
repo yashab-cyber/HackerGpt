@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.cloudai"
+    namespace = "com.novadroid.cloudai"
     compileSdk = 34
 
     defaultConfig {

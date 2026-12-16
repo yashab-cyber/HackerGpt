@@ -1,4 +1,4 @@
-"""FastAPI application entry point for NexaDroid Backend."""
+"""FastAPI application entry point for NovaDroid Backend."""
 
 from contextlib import asynccontextmanager
 
@@ -31,7 +31,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description="Hybrid AI, RAG Memory, Screen Intelligence, and Automation Backend for NexaDroid.",
+        description="Hybrid AI, RAG Memory, Screen Intelligence, and Automation Backend for NovaDroid.",
         lifespan=lifespan,
     )
     app.add_middleware(

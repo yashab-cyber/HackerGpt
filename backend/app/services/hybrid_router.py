@@ -18,7 +18,7 @@ from .llm_providers import (
     call_ollama_local,
     call_openai_compatible,
     extract_proposed_actions,
-    run_offline_nexa_core,
+    run_offline_nova_core,
 )
 from .memory_service import create_memory, semantic_search_memories
 
@@ -165,7 +165,7 @@ async def process_chat(
                 request.message,
             )
         if reply is None:
-            reply = run_offline_nexa_core(
+            reply = run_offline_nova_core(
                 request.message,
                 retrieved_snippets,
                 knowledge_links,

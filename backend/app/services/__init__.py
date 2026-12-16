@@ -1,1 +1,1 @@
-"""NexaDroid backend domain and AI services."""
+"""NovaDroid backend domain and AI services."""

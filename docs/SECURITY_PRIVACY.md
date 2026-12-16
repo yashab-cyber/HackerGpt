@@ -1,7 +1,7 @@
-# NexaDroid Security & Privacy Architecture
+# NovaDroid Security & Privacy Architecture
 
 1. **Zero Covert Screen Capture**: `ScreenCaptureService` runs strictly as a foreground `mediaProjection` service showing a persistent Android OS notification and captures a single frame only when triggered by the user and authorized by Android's `MediaProjectionManager` consent dialog.
-2. **Accessibility Safeguards**: `NexaAccessibilityService` defaults to disarmed (`inspectionArmed = false`), never persists window text automatically, skips all password fields (`node.isPassword == true`), and respects `PrivacyPolicyGuard` package exclusions (including built-in financial/password-manager protections plus user-configured packages).
+2. **Accessibility Safeguards**: `NovaAccessibilityService` defaults to disarmed (`inspectionArmed = false`), never persists window text automatically, skips all password fields (`node.isPassword == true`), and respects `PrivacyPolicyGuard` package exclusions (including built-in financial/password-manager protections plus user-configured packages).
 3. **Encrypted Storage**: API credentials (`OpenAI`, `Anthropic`, `Gemini`, backend Bearer token) are stored in `EncryptedSharedPreferences` using AES-256-GCM MasterKey. Users can also enable per-memory AES-256-GCM Keystore encryption via `CryptoManager`.
 4. **Confirmation-Gated Automation**: All Android automation intents (`openApp`, `openSettings`, `createReminder`, `launchWebsite`, `copyText`, `shareInfo`, `draftMessage`, `manageNotifications`, `multiStepWorkflow`) enforce explicit confirmation via `ActionConfirmationDialog` and log an auditable record in `audit_logs`. Messaging drafts launch `ACTION_SENDTO` (`smsto:`) for manual review and are never transmitted silently.
 5. **Local-First Screen Processing**: Cloud screen upload (`allowCloudScreenUpload`) is disabled by default so OCR and entity extraction remain on-device.

@@ -14,9 +14,9 @@ _session_factory: async_sessionmaker[AsyncSession] | None = None
 
 DEFAULT_MODELS = [
     {
-        "id": "nexa-core-offline",
-        "display_name": "NexaCore On-Device (Always Available)",
-        "provider": "nexadroid-local",
+        "id": "nova-core-offline",
+        "display_name": "NovaCore On-Device (Always Available)",
+        "provider": "novadroid-local",
         "runtime_kind": "local",
         "parameter_size": "Embedded",
         "quantization": "INT4/Heuristic",

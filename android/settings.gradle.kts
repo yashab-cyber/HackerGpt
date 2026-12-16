@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NexaDroid"
+rootProject.name = "NovaDroid"
 
 include(":app")
 include(":core")

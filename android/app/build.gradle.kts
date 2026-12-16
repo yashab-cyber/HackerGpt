@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.app"
+    namespace = "com.novadroid.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.nexadroid.app"
+        applicationId = "com.novadroid.app"
         minSdk = 26
         targetSdk = 34
         versionCode = 1

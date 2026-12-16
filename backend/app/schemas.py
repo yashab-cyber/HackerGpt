@@ -1,4 +1,4 @@
-"""Pydantic v2 request and response schemas for NexaDroid REST & WebSocket APIs."""
+"""Pydantic v2 request and response schemas for NovaDroid REST & WebSocket APIs."""
 
 from datetime import datetime
 from typing import Any, Dict, List, Literal, Optional

@@ -1,4 +1,4 @@
-name: Deploy NexaDroid Website to GitHub Pages
+name: Deploy NovaDroid Website to GitHub Pages
 
 on:
   push:

@@ -1,4 +1,4 @@
-# NexaDroid Build, Configuration & Testing Guide
+# NovaDroid Build, Configuration & Testing Guide
 
 ## 1. Python FastAPI Backend
 

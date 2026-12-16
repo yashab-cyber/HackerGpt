@@ -1,6 +1,6 @@
-# NexaDroid Database Schema Reference
+# NovaDroid Database Schema Reference
 
-NexaDroid uses dual-mirrored schemas:
+NovaDroid uses dual-mirrored schemas:
 1. **On-Device Android Room SQLite (`android/database/.../Entities.kt`)**
 2. **Backend PostgreSQL / SQLite (`backend/app/db/schema.sql` & `backend/app/db/models.py`)**
 

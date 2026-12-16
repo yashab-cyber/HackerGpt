@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.uicomponents"
+    namespace = "com.novadroid.uicomponents"
     compileSdk = 34
 
     defaultConfig {

@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.localmodels"
+    namespace = "com.novadroid.localmodels"
     compileSdk = 34
 
     defaultConfig {

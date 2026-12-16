@@ -40,7 +40,7 @@ class ChatMessageRecord(Base):
     )
     role: Mapped[str] = mapped_column(String(24))
     content: Mapped[str] = mapped_column(Text)
-    model_used: Mapped[str] = mapped_column(String(128), default="offline-nexa-core")
+    model_used: Mapped[str] = mapped_column(String(128), default="offline-nova-core")
     route_target: Mapped[str] = mapped_column(String(32), default="local")
     memory_ids_json: Mapped[str] = mapped_column(Text, default="[]")
     proposed_actions_json: Mapped[str] = mapped_column(Text, default="[]")

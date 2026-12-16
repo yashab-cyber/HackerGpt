@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.memory"
+    namespace = "com.novadroid.memory"
     compileSdk = 34
 
     defaultConfig {

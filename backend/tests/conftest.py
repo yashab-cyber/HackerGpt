@@ -10,9 +10,9 @@ from app.main import create_app
 
 @pytest.fixture
 async def api_client(tmp_path, monkeypatch):
-    db_file = tmp_path / "test_nexadroid.db"
+    db_file = tmp_path / "test_novadroid.db"
     monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{db_file}")
-    monkeypatch.setenv("NEXADROID_API_TOKEN", "")
+    monkeypatch.setenv("NOVADROID_API_TOKEN", "")
     monkeypatch.setenv("OPENAI_API_KEY", "")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     monkeypatch.setenv("GEMINI_API_KEY", "")

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.voice"
+    namespace = "com.novadroid.voice"
     compileSdk = 34
 
     defaultConfig {

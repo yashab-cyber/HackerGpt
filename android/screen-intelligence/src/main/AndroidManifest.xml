@@ -7,16 +7,16 @@
             android:foregroundServiceType="mediaProjection" />
 
         <service
-            android:name=".NexaAccessibilityService"
+            android:name=".NovaAccessibilityService"
             android:exported="false"
-            android:label="NexaDroid Screen Context Reader"
+            android:label="NovaDroid Screen Context Reader"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
             <meta-data
                 android:name="android.accessibilityservice"
-                android:resource="@xml/nexa_accessibility_config" />
+                android:resource="@xml/nova_accessibility_config" />
         </service>
     </application>
 </manifest>

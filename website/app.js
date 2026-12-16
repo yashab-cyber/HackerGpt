@@ -1,6 +1,6 @@
-// NexaDroid Website — Authentic Interactive Controls & Real Codebase Previews
+// NovaDroid Website — Authentic Interactive Controls & Real Codebase Previews
 
-const THEME_KEY = "nexadroid_web_theme";
+const THEME_KEY = "novadroid_web_theme";
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
 const sunIcon = document.getElementById("theme-icon-sun");
@@ -99,7 +99,7 @@ function evaluateRouter() {
 
   let target = "LOCAL";
   let reason = "";
-  let model = "nexa-core-offline (Embedded)";
+  let model = "nova-core-offline (Embedded)";
 
   if (offlineMode) {
     reason = "Offline mode active";
@@ -149,7 +149,7 @@ function evaluateRouter() {
     tags.push('<span class="tag tag-emerald mono">Gate: Confirmation Required</span>');
   } else if (privacySensitive || lower.includes("private") || lower.includes("invoice") || lower.includes("screen")) {
     simReply.innerHTML =
-      'Screen context processed locally via ML Kit OCR &amp; <code>NexaCore</code>. Zero bytes transmitted to external providers; sensitive packages remain blocked by <code>PrivacyPolicyGuard</code>.';
+      'Screen context processed locally via ML Kit OCR &amp; <code>NovaCore</code>. Zero bytes transmitted to external providers; sensitive packages remain blocked by <code>PrivacyPolicyGuard</code>.';
     tags.push('<span class="tag tag-emerald mono">On-Device Only</span>');
     tags.push('<span class="tag tag-violet mono">AES-256-GCM Storage Option</span>');
   } else if (!isLocal) {
@@ -204,8 +204,8 @@ const uiState = {
   showActionDialog: false,
   memorySubTab: "Graph",
   selectedNode: "atlas",
-  selectedModelId: "nexa-core-offline",
-  ocrSelections: new Set(["$450.00", "https://nexadroid.online"]),
+  selectedModelId: "nova-core-offline",
+  ocrSelections: new Set(["$450.00", "https://yashab-cyber.github.io/NovaDroid"]),
   tasksDone: new Set(["t1"]),
   permissions: {
     mic: true,
@@ -221,11 +221,11 @@ const GRAPH_NODES = {
   atlas: { label: "Project Atlas", type: "project", color: "var(--emerald)", x: 140, y: 78, note: "Kubernetes rollout · pinned long-term" },
   maya: { label: "Maya Chen", type: "person", color: "var(--violet)", x: 52, y: 42, note: "Infra lead · Friday 15:00 sync" },
   k8s: { label: "K8s Cluster", type: "topic", color: "var(--cyan)", x: 228, y: 44, note: "128-dim embedding cluster" },
-  web: { label: "nexadroid.online", type: "url", color: "var(--cyan)", x: 220, y: 122, note: "Public website & TLS endpoint" }
+  web: { label: "github.io/NovaDroid", type: "url", color: "var(--cyan)", x: 220, y: 122, note: "Public website & GitHub Pages" }
 };
 
 const MODELS_CATALOG = [
-  { id: "nexa-core-offline", name: "NexaCore On-Device (Built-in)", meta: "Embedded · Native · 12 MB", local: true },
+  { id: "nova-core-offline", name: "NovaCore On-Device (Built-in)", meta: "Embedded · Native · 12 MB", local: true },
   { id: "qwen2.5-1.5b-instruct-q4", name: "Qwen 2.5 1.5B Instruct (GGUF)", meta: "1.5B · Q4_K_M · 986 MB", local: true },
   { id: "llama-3.2-3b-instruct-q4", name: "Llama 3.2 3B Instruct (GGUF)", meta: "3B · Q4_K_M · 2,019 MB", local: true },
   { id: "gemma-2-2b-it-q4", name: "Gemma 2 2B Instruct (GGUF)", meta: "2B · Q4_K_M · 1,620 MB", local: true },
@@ -243,7 +243,7 @@ function renderDeviceScreen() {
             <div class="d-header-left">
               <span class="orb-mini" aria-hidden="true"></span>
               <div>
-                <p class="d-title">NexaDroid AI</p>
+                <p class="d-title">NovaDroid AI</p>
                 <span class="d-sub mono">AUTO · Hybrid Core</span>
               </div>
             </div>
@@ -257,7 +257,7 @@ function renderDeviceScreen() {
         <div class="d-bubble d-bubble-user">Open Wi-Fi settings and remind me about Atlas at 3 PM.</div>
         <div class="d-bubble d-bubble-ai">
           <div class="d-chips" style="margin-bottom:6px;">
-            <span class="tag tag-emerald mono">nexa-core-offline · 14 ms</span>
+            <span class="tag tag-emerald mono">nova-core-offline · 14 ms</span>
             <span class="tag tag-violet mono">RAG: Project Atlas (92%)</span>
           </div>
           Prepared Android settings navigation and a WorkManager reminder. Review details before authorizing:
@@ -381,7 +381,7 @@ function renderDeviceScreen() {
     }
 
     case "screen": {
-      const entities = ["$450.00", "2026-12-15", "https://nexadroid.online"];
+      const entities = ["$450.00", "2026-12-15", "https://yashab-cyber.github.io/NovaDroid"];
       deviceScreen.innerHTML = `
         <div class="d-card d-card-highlight">
           <div class="d-header">
@@ -497,7 +497,7 @@ function renderDeviceScreen() {
 
     case "projects": {
       const tasks = [
-        { id: "t1", title: "Verify TLS 1.3 on nexadroid.online", priority: "CRITICAL", badge: "tag-crimson" },
+        { id: "t1", title: "Verify TLS 1.3 on NovaDroid Pages", priority: "CRITICAL", badge: "tag-crimson" },
         { id: "t2", title: "Benchmark Qwen 2.5 1.5B Q4_K_M latency", priority: "HIGH", badge: "tag-amber" },
         { id: "t3", title: "Export Knowledge Graph backup (JSON)", priority: "MEDIUM", badge: "tag-cyan" }
       ];
@@ -602,7 +602,7 @@ function renderDeviceScreen() {
           <div class="d-sub mono" style="margin-top:6px;">Room DB: 10 entities · Avg local latency: 14 ms</div>
         </div>
         <div class="d-list-item">
-          <div><strong>HybridAiRouter · LOCAL</strong><span class="mono">nexa-core-offline · 2 RAG hits</span></div>
+          <div><strong>HybridAiRouter · LOCAL</strong><span class="mono">nova-core-offline · 2 RAG hits</span></div>
           <span class="tag tag-emerald mono">OK</span>
         </div>
         <div class="d-list-item">
@@ -649,85 +649,85 @@ selectScreen("chat");
 const MODULES = [
   {
     id: ":app",
-    pkg: "com.nexadroid.app",
-    summary: "Application entry point (NexaDroidApp), adaptive NavigationBar/NavigationRail shell (MainActivity), 3-step Onboarding, Chat, Memory, Screen Intelligence, and Automation UIs.",
+    pkg: "com.novadroid.app",
+    summary: "Application entry point (NovaDroidApp), adaptive NavigationBar/NavigationRail shell (MainActivity), 3-step Onboarding, Chat, Memory, Screen Intelligence, and Automation UIs.",
     classes: ["MainActivity", "HomeChatScreen", "MemoryCenterScreen", "ScreenIntelligenceScreen", "AutomationCenterScreen"]
   },
   {
     id: ":ai-engine",
-    pkg: "com.nexadroid.aiengine",
+    pkg: "com.novadroid.aiengine",
     summary: "6-step HybridAiRouter decision logic, RAG context prompt synthesis, latency/token telemetry logging, automatic local fallback, and IntentActionParser.",
     classes: ["HybridAiRouter", "IntentActionParser", "RoutingDecision"]
   },
   {
     id: ":local-models",
-    pkg: "com.nexadroid.localmodels",
-    summary: "On-device model catalog (NexaCore, Qwen 2.5, Llama 3.2, Gemma 2), streaming OkHttp GGUF ModelDownloadManager with SHA-256 verification, and LocalInferenceEngine.",
+    pkg: "com.novadroid.localmodels",
+    summary: "On-device model catalog (NovaCore, Qwen 2.5, Llama 3.2, Gemma 2), streaming OkHttp GGUF ModelDownloadManager with SHA-256 verification, and LocalInferenceEngine.",
     classes: ["LocalModelRegistry", "ModelDownloadManager", "LocalInferenceEngine"]
   },
   {
     id: ":cloud-ai",
-    pkg: "com.nexadroid.cloudai",
+    pkg: "com.novadroid.cloudai",
     summary: "Reads encrypted credentials from :security and orchestrates OpenAI, Anthropic, Gemini, or self-hosted FastAPI backend proxy responses.",
     classes: ["CloudAiOrchestrator", "CloudProviderKind"]
   },
   {
     id: ":memory",
-    pkg: "com.nexadroid.memory",
+    pkg: "com.novadroid.memory",
     summary: "Generates normalized 128-dimensional local embeddings, maintains entity-relation Knowledge Graphs, and runs hybrid semantic + lexical RAG search with Markdown/JSON export.",
     classes: ["EmbeddingEngine", "KnowledgeGraphEngine", "MemoryRepository"]
   },
   {
     id: ":screen-intelligence",
-    pkg: "com.nexadroid.screenintel",
-    summary: "Consent-gated foreground MediaProjection capture, ML Kit on-device OCR, and armed-only NexaAccessibilityService that ignores isPassword nodes.",
-    classes: ["ScreenCaptureService", "NexaAccessibilityService", "ScreenIntelligenceEngine"]
+    pkg: "com.novadroid.screenintel",
+    summary: "Consent-gated foreground MediaProjection capture, ML Kit on-device OCR, and armed-only NovaAccessibilityService that ignores isPassword nodes.",
+    classes: ["ScreenCaptureService", "NovaAccessibilityService", "ScreenIntelligenceEngine"]
   },
   {
     id: ":automation",
-    pkg: "com.nexadroid.automation",
+    pkg: "com.novadroid.automation",
     summary: "Executes confirmed Android intents (apps, Settings, WorkManager ReminderWorker, URLs, share/clipboard, SMS drafts, multi-step WorkflowPlan) and Notification access.",
-    classes: ["AutomationEngine", "ReminderWorker", "NexaNotificationListenerService"]
+    classes: ["AutomationEngine", "ReminderWorker", "NovaNotificationListenerService"]
   },
   {
     id: ":voice",
-    pkg: "com.nexadroid.voice",
+    pkg: "com.novadroid.voice",
     summary: "Android SpeechRecognizer voice capture, configurable TextToSpeech rate/pitch with instant barge-in interrupt(), and opt-in wake-phrase stripping.",
     classes: ["SpeechToTextManager", "TextToSpeechManager", "VoiceConversationController"]
   },
   {
     id: ":security",
-    pkg: "com.nexadroid.security",
+    pkg: "com.novadroid.security",
     summary: "Android Keystore AES-256-GCM encryption, EncryptedSharedPreferences credential vault, PrivacyPolicyGuard package exclusions, and PermissionAuditor.",
     classes: ["CryptoManager", "SecureCredentialStore", "PrivacyPolicyGuard", "PermissionAuditor"]
   },
   {
     id: ":database",
-    pkg: "com.nexadroid.database",
-    summary: "Room NexaDatabase with 10 SQLite entities & DAOs, Jetpack Preferences DataStore, and LocalDataWiper for complete device wipe.",
-    classes: ["NexaDatabase", "NexaPreferencesDataStore", "LocalDataWiper"]
+    pkg: "com.novadroid.database",
+    summary: "Room NovaDatabase with 10 SQLite entities & DAOs, Jetpack Preferences DataStore, and LocalDataWiper for complete device wipe.",
+    classes: ["NovaDatabase", "NovaPreferencesDataStore", "LocalDataWiper"]
   },
   {
     id: ":networking",
-    pkg: "com.nexadroid.networking",
-    summary: "OkHttp 4.12 TLS transport, ConnectivityMonitor, provider clients (OpenAI/Anthropic/Gemini/Ollama), and NexaBackendClient REST + WebSocket client.",
-    classes: ["ConnectivityMonitor", "CloudApiClients", "NexaBackendClient"]
+    pkg: "com.novadroid.networking",
+    summary: "OkHttp 4.12 TLS transport, ConnectivityMonitor, provider clients (OpenAI/Anthropic/Gemini/Ollama), and NovaBackendClient REST + WebSocket client.",
+    classes: ["ConnectivityMonitor", "CloudApiClients", "NovaBackendClient"]
   },
   {
     id: ":ui-components",
-    pkg: "com.nexadroid.uicomponents",
-    summary: "Obsidian Neural & Luminous Quartz Material 3 theme tokens, NexaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, and KnowledgeGraphCanvas.",
-    classes: ["NexaDroidTheme", "NexaDroidLogo", "ActionConfirmationDialog", "KnowledgeGraphCanvas"]
+    pkg: "com.novadroid.uicomponents",
+    summary: "Obsidian Neural & Luminous Quartz Material 3 theme tokens, NovaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, and KnowledgeGraphCanvas.",
+    classes: ["NovaDroidTheme", "NovaDroidLogo", "ActionConfirmationDialog", "KnowledgeGraphCanvas"]
   },
   {
     id: ":feature-settings",
-    pkg: "com.nexadroid.featuresettings",
+    pkg: "com.novadroid.featuresettings",
     summary: "Feature screens and Hilt ViewModels for AI Model Manager, Project & Task Manager, Settings & Privacy, and System Activity Dashboard.",
     classes: ["ModelManagerScreen", "ProjectManagerScreen", "SettingsPrivacyScreen", "SystemActivityScreen"]
   },
   {
     id: ":core",
-    pkg: "com.nexadroid.core",
+    pkg: "com.novadroid.core",
     summary: "Shared immutable Kotlin domain models (RoutingMode, ActionType, MemoryItem, ProposedAction), AppResult, DispatcherProvider, and TextUtils.",
     classes: ["DomainModels", "AppResult", "DispatcherProvider", "TextUtils"]
   }
@@ -771,8 +771,8 @@ renderModules();
 // 4. Tabbed Build & Run Snippets
 // ---------------------------------------------------------------------------
 const BUILD_SNIPPETS = {
-  android: `git clone https://github.com/yashab-cyber/NexaDroid.git
-cd NexaDroid/android
+  android: `git clone https://github.com/yashab-cyber/NovaDroid.git
+cd NovaDroid/android
 ./gradlew testDebugUnitTest assembleDebug
 # Output APK: android/app/build/outputs/apk/debug/app-debug.apk`,
   sqlite: `cd backend

@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.aiengine"
+    namespace = "com.novadroid.aiengine"
     compileSdk = 34
 
     defaultConfig {

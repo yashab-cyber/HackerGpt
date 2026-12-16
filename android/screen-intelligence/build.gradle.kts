@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.screenintel"
+    namespace = "com.novadroid.screenintel"
     compileSdk = 34
 
     defaultConfig {

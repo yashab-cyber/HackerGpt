@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nexadroid.featuresettings"
+    namespace = "com.novadroid.featuresettings"
     compileSdk = 34
 
     defaultConfig {

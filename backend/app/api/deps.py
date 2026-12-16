@@ -9,7 +9,7 @@ def verify_api_token(
     authorization: str | None = Header(default=None),
     settings: Settings = Depends(get_settings),
 ) -> None:
-    expected = settings.nexadroid_api_token.strip()
+    expected = settings.novadroid_api_token.strip()
     if not expected:
         return
     if not authorization or not authorization.startswith("Bearer "):
@@ -21,5 +21,5 @@ def verify_api_token(
     if token != expected:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Invalid NexaDroid API token.",
+            detail="Invalid NovaDroid API token.",
         )
