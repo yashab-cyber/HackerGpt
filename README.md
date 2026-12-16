@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="website/assets/logo.png" alt="NovaDroid Logo" width="140" />
+<img src="public/logo.png" alt="NovaDroid Logo" width="140" />
 
 # NovaDroid
 
@@ -18,7 +18,7 @@
 
 ---
 
-> **Customizing the Logo:** Replace [`website/assets/logo.png`](website/assets/logo.png) with your uploaded logo (`512x512` PNG recommended). Both this README and the public website reference this single asset automatically.
+> **Customizing the Logo:** Upload or replace [`public/logo.png`](public/logo.png) directly on GitHub (`512x512` PNG recommended). Both this README and the public website automatically sync from `public/`.
 
 ---
 
@@ -110,7 +110,8 @@ flowchart LR
 │   ├── ui-components/              # NovaDroidTheme, NovaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, KnowledgeGraphCanvas
 │   └── feature-settings/           # AI Model Manager, Project & Task Manager, Settings & Privacy, System Activity Dashboard
 ├── backend/                        # Python FastAPI service, REST + WebSocket hub, SQLAlchemy ORM, PostgreSQL DDL & pytest suite
-├── website/                        # Public showcase website (GitHub Pages) + brand logo (website/assets/logo.png)
+├── public/                         # Public brand logo assets (`public/logo.png`, `public/logo.svg`) for GitHub & Website
+├── website/                        # Public showcase website (GitHub Pages)
 ├── config/                         # Environment variable template (.env.example)
 ├── docs/                           # Architecture, API, Database Schema, Build & Security guides
 └── docker-compose.yml              # FastAPI + PostgreSQL 16 containerized stack

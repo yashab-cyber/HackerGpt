@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - "public/**"
       - "website/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -30,6 +31,13 @@ jobs:
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+
+      - name: Sync public logo assets
+        run: |
+          mkdir -p website/public website/assets
+          cp -f public/* website/public/ 2>/dev/null || true
+          if [ -f public/logo.png ]; then cp -f public/logo.png website/assets/logo.png; fi
+          if [ -f public/logo.svg ]; then cp -f public/logo.svg website/assets/logo.svg; fi
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3

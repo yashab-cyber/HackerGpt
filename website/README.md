@@ -4,8 +4,9 @@ Static showcase website for **Project NovaDroid**, published via GitHub Pages at
 
 ## Updating the Brand Logo
 
-Upload or replace `website/assets/logo.png` (recommended `512x512` transparent PNG).  
-Both the live website (`website/index.html`) and the repository `README.md` reference this single file, so replacing it updates both automatically.
+Upload or replace `public/logo.png` at the repository root (recommended `512x512` transparent PNG).  
+Both the repository `README.md` and the live GitHub Pages website (`.github/workflows/pages.yml`) sync from `public/` automatically.
+For local offline preview inside `website/`, `website/assets/logo.png` holds a local copy.
 
 ## Local Preview
 
