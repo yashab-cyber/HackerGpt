@@ -10,9 +10,9 @@
 [![Website](https://img.shields.io/badge/Website-novadroid--opal.vercel.app-34D399?style=for-the-badge)](https://novadroid-opal.vercel.app)
 [![Android](https://img.shields.io/badge/Android-API%2026%2B%20%7C%20Kotlin%20%26%20Compose-818CF8?style=for-the-badge)](android/)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20PostgreSQL-0284C7?style=for-the-badge)](backend/)
-[![X](https://img.shields.io/badge/X-@yashabcyber-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yashabcyber)
+[![X](https://img.shields.io/badge/X-@yashabcyber7-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yashabcyber7)
 
-**[Live Website (Vercel)](https://novadroid-opal.vercel.app) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber)](https://x.com/yashabcyber)**
+**[Live Website (Vercel)](https://novadroid-opal.vercel.app) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber7)](https://x.com/yashabcyber7)**
 
 </div>
 
@@ -187,6 +187,6 @@ In the Android app under **Settings & Privacy**, set Backend URL to `http://10.0
 ## Author & Connect
 
 - **Creator**: [Yashab Alam (`yashab-cyber`)](https://github.com/yashab-cyber)
-- **X (Twitter)**: [@yashabcyber](https://x.com/yashabcyber)
+- **X (Twitter)**: [@yashabcyber7](https://x.com/yashabcyber7)
 - **Website (Vercel)**: [https://novadroid-opal.vercel.app](https://novadroid-opal.vercel.app)
 - **GitHub Pages Mirror**: [https://yashab-cyber.github.io/NovaDroid/](https://yashab-cyber.github.io/NovaDroid/)

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    site: "@yashabcyber",
+    site: "@yashabcyber7",
     title: "NovaDroid — Privacy-First Android AI Companion",
     description:
       "14-module Kotlin/Compose Android AI operating companion with hybrid local/cloud routing, encrypted Room memory, Knowledge Graph, and optional FastAPI sync.",

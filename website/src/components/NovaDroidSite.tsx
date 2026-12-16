@@ -1487,11 +1487,11 @@ export function NovaDroidSite() {
               Security
             </a>
             <a
-              href="https://x.com/yashabcyber"
+              href="https://x.com/yashabcyber7"
               target="_blank"
               rel="noopener noreferrer"
             >
-              X (@yashabcyber)
+              X (@yashabcyber7)
             </a>
           </nav>
         </div>
