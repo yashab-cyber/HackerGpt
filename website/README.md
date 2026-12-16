@@ -1,17 +1,17 @@
-# NovaDroid Website
+# NovaDroid Website (Next.js)
 
-Static showcase website for **Project NovaDroid**, published via GitHub Pages at `https://yashab-cyber.github.io/NovaDroid/` (and mirrored via GitHub Pages workflow from `website/`).
+Official showcase website for **Project NovaDroid**, built with **Next.js (App Router + TypeScript)** and hosted on **Vercel** (with GitHub Pages static-export fallback via `.github/workflows/pages.yml`).
 
 ## Updating the Brand Logo
 
-Upload or replace `public/logo.png` at the repository root (recommended `512x512` transparent PNG).  
-Both the repository `README.md` and the live GitHub Pages website (`.github/workflows/pages.yml`) sync from `public/` automatically.
-For local offline preview inside `website/`, `website/assets/logo.png` holds a local copy.
+Upload or replace `public/logo.png` at the repository root (recommended `512x512`+ transparent PNG) and ensure `website/public/logo.png` is synced.  
+Both the repository `README.md` and the Next.js website (`website/public/logo.png`, `website/src/app/icon.png`, `website/src/app/apple-icon.png`) use this logo across the navbar, hero pill, interactive phone preview, footer, favicon, and OpenGraph cards.
 
-## Local Preview
+## Local Development
 
 ```bash
 cd website
-python3 -m http.server 8080
+npm install
+npm run dev
 ```
-Open `http://localhost:8080` in your browser.
+Open `http://localhost:3000` in your browser.

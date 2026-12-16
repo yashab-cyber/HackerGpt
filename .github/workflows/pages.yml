@@ -29,20 +29,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "website/package-lock.json"
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Sync public logo assets
         run: |
-          mkdir -p website/public website/assets
-          cp -f public/* website/public/ 2>/dev/null || true
-          if [ -f public/logo.png ]; then cp -f public/logo.png website/assets/logo.png; fi
-          if [ -f public/logo.svg ]; then cp -f public/logo.svg website/assets/logo.svg; fi
+          mkdir -p website/public website/src/app
+          if [ -f public/logo.png ]; then cp -f public/logo.png website/public/logo.png; fi
+
+      - name: Build Next.js static export
+        working-directory: website
+        env:
+          GITHUB_PAGES: "true"
+        run: |
+          npm ci
+          npm run build
+          touch out/.nojekyll
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "website"
+          path: "website/out"
 
       - name: Deploy to GitHub Pages
         id: deployment
