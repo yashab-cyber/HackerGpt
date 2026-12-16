@@ -1,6 +1,6 @@
 # NovaDroid Website (Next.js)
 
-Official showcase website for **Project NovaDroid**, built with **Next.js (App Router + TypeScript)** and hosted on **Vercel** (with GitHub Pages static-export fallback via `.github/workflows/pages.yml`).
+Official showcase website for **Project NovaDroid**, built with **Next.js (App Router + TypeScript)** and hosted on **Vercel** at `https://novadroid-opal.vercel.app` (with GitHub Pages static-export fallback via `.github/workflows/pages.yml`).
 
 ## Updating the Brand Logo
 

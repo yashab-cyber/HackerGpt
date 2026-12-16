@@ -7,18 +7,18 @@
 ### Next-Generation Privacy-First Android AI Operating Companion
 
 [![Release](https://img.shields.io/github/v/release/yashab-cyber/NovaDroid?style=for-the-badge&color=38BDF8)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0)
-[![Website](https://img.shields.io/badge/Website-Live%20Demo-34D399?style=for-the-badge)](https://yashab-cyber.github.io/NovaDroid/)
+[![Website](https://img.shields.io/badge/Website-novadroid--opal.vercel.app-34D399?style=for-the-badge)](https://novadroid-opal.vercel.app)
 [![Android](https://img.shields.io/badge/Android-API%2026%2B%20%7C%20Kotlin%20%26%20Compose-818CF8?style=for-the-badge)](android/)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20PostgreSQL-0284C7?style=for-the-badge)](backend/)
 [![X](https://img.shields.io/badge/X-@yashabcyber-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yashabcyber)
 
-**[Live Website](https://yashab-cyber.github.io/NovaDroid/) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber)](https://x.com/yashabcyber)**
+**[Live Website (Vercel)](https://novadroid-opal.vercel.app) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber)](https://x.com/yashabcyber)**
 
 </div>
 
 ---
 
-> **Customizing the Logo:** Upload or replace [`public/logo.png`](public/logo.png) directly on GitHub (`512x512` PNG recommended). Both this README and the public website automatically sync from `public/`.
+> **Customizing the Logo:** Upload or replace [`public/logo.png`](public/logo.png) directly on GitHub (`512x512`+ transparent PNG recommended) and sync to `website/public/logo.png`. This README, the Next.js site on Vercel, GitHub Pages, and Android assets share the NovaDroid brand logo.
 
 ---
 
@@ -110,8 +110,8 @@ flowchart LR
 │   ├── ui-components/              # NovaDroidTheme, NovaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, KnowledgeGraphCanvas
 │   └── feature-settings/           # AI Model Manager, Project & Task Manager, Settings & Privacy, System Activity Dashboard
 ├── backend/                        # Python FastAPI service, REST + WebSocket hub, SQLAlchemy ORM, PostgreSQL DDL & pytest suite
-├── public/                         # Public brand logo assets (`public/logo.png`, `public/logo.svg`) for GitHub & Website
-├── website/                        # Public showcase website (GitHub Pages)
+├── public/                         # Public brand logo assets (`public/logo.png`)
+├── website/                        # Next.js App Router website (hosted on Vercel)
 ├── config/                         # Environment variable template (.env.example)
 ├── docs/                           # Architecture, API, Database Schema, Build & Security guides
 └── docker-compose.yml              # FastAPI + PostgreSQL 16 containerized stack
@@ -188,4 +188,5 @@ In the Android app under **Settings & Privacy**, set Backend URL to `http://10.0
 
 - **Creator**: [Yashab Alam (`yashab-cyber`)](https://github.com/yashab-cyber)
 - **X (Twitter)**: [@yashabcyber](https://x.com/yashabcyber)
-- **Website**: [https://yashab-cyber.github.io/NovaDroid/](https://yashab-cyber.github.io/NovaDroid/)
+- **Website (Vercel)**: [https://novadroid-opal.vercel.app](https://novadroid-opal.vercel.app)
+- **GitHub Pages Mirror**: [https://yashab-cyber.github.io/NovaDroid/](https://yashab-cyber.github.io/NovaDroid/)

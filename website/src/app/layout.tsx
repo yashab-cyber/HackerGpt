@@ -18,7 +18,7 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : process.env.GITHUB_PAGES === "true"
     ? "https://yashab-cyber.github.io/NovaDroid"
-    : "https://novadroid.vercel.app";
+    : "https://novadroid-opal.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
