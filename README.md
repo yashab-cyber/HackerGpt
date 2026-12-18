@@ -14,6 +14,8 @@
 
 **[Live Website (Vercel)](https://novadroid-opal.vercel.app) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber7)](https://x.com/yashabcyber7)**
 
+**CA:** `CmnBn88C7h9XngaT9eaiuETBFFC5LdNip4w7gWZppump`
+
 </div>
 
 ---
