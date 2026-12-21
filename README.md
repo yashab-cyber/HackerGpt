@@ -1,18 +1,19 @@
 <div align="center">
 
-<img src="frontend/public/logo.svg" alt="HackGPT Logo" width="84" />
+<img src="frontend/public/hackgpt-logo.png" alt="HackGPT Logo" width="160" />
 
 # HackGPT
 
 ### Authorized AI-Powered Security Assessment & Vulnerability Management Platform
 
 ![Version](https://img.shields.io/badge/Version-v2.0.0-22ff88?style=flat-square&labelColor=0c1117)
+[![Website](https://img.shields.io/badge/Website-yashab--cyber.github.io%2FHackGpt2-22ff88?style=flat-square&labelColor=0c1117)](https://yashab-cyber.github.io/HackGpt2/)
 ![Backend](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python%203.12%2B-10b981?style=flat-square&labelColor=0c1117)
 ![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015%20%7C%20TypeScript-38bdf8?style=flat-square&labelColor=0c1117)
 ![Database](https://img.shields.io/badge/DB-PostgreSQL%20%7C%20SQLite-60a5fa?style=flat-square&labelColor=0c1117)
 ![License](https://img.shields.io/badge/License-MIT-e2e8f0?style=flat-square&labelColor=0c1117)
 
-**[Architecture](docs/architecture/ARCHITECTURE.md) · [API Reference](docs/api/API.md) · [Deployment Guide](docs/deployment/DEPLOYMENT.md) · [Security Model](docs/security/SECURITY.md) · [Changelog](CHANGELOG.md)**
+**[Live Website](https://yashab-cyber.github.io/HackGpt2/) · [Release v2.0.0](https://github.com/yashab-cyber/HackGpt2/releases/tag/v2.0.0) · [Architecture](docs/architecture/ARCHITECTURE.md) · [API Reference](docs/api/API.md) · [Deployment Guide](docs/deployment/DEPLOYMENT.md) · [Security Model](docs/security/SECURITY.md) · [Changelog](CHANGELOG.md)**
 
 </div>
 

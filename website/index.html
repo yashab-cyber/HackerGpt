@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HackGPT — Authorized AI-Powered Security Assessment Platform</title>
+  <meta
+    name="description"
+    content="HackGPT is an authorized AI-powered security assessment and vulnerability management platform built with FastAPI, Next.js 15, PostgreSQL, Redis, Celery, NVD, CISA KEV, CWE, and CVSS v3.1."
+  />
+  <meta property="og:title" content="HackGPT — Authorized AI Security Assessment Platform" />
+  <meta
+    property="og:description"
+    content="Six specialized agents, strict scope and SSRF enforcement, allowlisted tool execution, non-destructive validation, and PDF/HTML/JSON/CSV reporting."
+  />
+  <meta property="og:image" content="https://yashab-cyber.github.io/HackGpt2/assets/hackgpt-logo.png" />
+  <meta name="theme-color" content="#06090c" />
+  <link rel="icon" type="image/png" href="assets/hackgpt-logo.png" />
+  <link rel="apple-touch-icon" href="assets/hackgpt-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/hackgpt-logo.png" alt="HackGPT logo" class="brand-logo" />
+        <span class="brand-text">Hack<span>GPT</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#capabilities">Platform</a>
+        <a href="#agents">Agents</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#tools">Tools</a>
+        <a href="#security">Security</a>
+        <a href="#deploy">Deploy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://github.com/yashab-cyber/HackGpt2/releases/tag/v2.0.0"
+          class="pill-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          v2.0.0
+        </a>
+        <a
+          href="https://github.com/yashab-cyber/HackGpt2"
+          class="btn btn-primary btn-sm"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Authorized Security Operations · Open Source (MIT)
+          </div>
+          <h1>AI-Powered Security Assessments.<br /><span class="accent">Built for Control &amp; Proof.</span></h1>
+          <p class="lead">
+            HackGPT pairs a dark-first Next.js 15 dashboard and multi-tenant FastAPI backend with six specialized agents, strict scope and SSRF guardrails, allowlisted tool execution, vulnerability intelligence, and verifiable PDF/HTML/JSON/CSV reporting.
+          </p>
+          <div class="hero-cta">
+            <a href="#deploy" class="btn btn-primary">Quick Start</a>
+            <a
+              href="https://github.com/yashab-cyber/HackGpt2"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Source
+            </a>
+            <a
+              href="https://github.com/yashab-cyber/HackGpt2/releases/tag/v2.0.0"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Release v2.0.0 →
+            </a>
+          </div>
+          <p class="auth-notice">
+            <strong>Authorized Use Only:</strong> Explicit written authorization, target allowlists, exclusions, and human approval gates for active checks are enforced by design.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-showcase">
+            <div class="logo-ring"></div>
+            <img src="assets/hackgpt-logo.png" alt="HackGPT emblem" class="hero-logo" />
+          </div>
+          <div class="stack-card">
+            <div class="stack-row"><span class="k">API Layer</span><span class="v">FastAPI · /api/v1 · WebSocket</span></div>
+            <div class="stack-row"><span class="k">Console UI</span><span class="v">Next.js 15 · TypeScript · Tailwind v4</span></div>
+            <div class="stack-row"><span class="k">Data Model</span><span class="v">28 SQLAlchemy Tables · Alembic</span></div>
+            <div class="stack-row"><span class="k">Intelligence</span><span class="v">NVD 2.0 · CISA KEV · CWE · CVSS 3.1</span></div>
+            <div class="stack-row"><span class="k">Execution</span><span class="v">Allowlisted · Non-Root · No shell=True</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Architecture &amp; Engineering</span>
+          <h2>Real platform. Zero simulated scans.</h2>
+          <p>Every KPI, asset, evidence artifact, and report comes from persisted backend executions. Missing binaries or unconfigured LLM keys are reported transparently.</p>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="card">
+            <div class="card-tag">01 · Access Control</div>
+            <h3>Multi-Tenant Auth, RBAC &amp; MFA</h3>
+            <p>bcrypt hashing with SHA-256 pre-hash, JWT rotation and server-side revocation, RFC 6238 TOTP MFA, hashed scoped API keys (<code>hgpt_…</code>), and strict organization isolation.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">02 · Scope Enforcement</div>
+            <h3>Allowlists &amp; SSRF Protection</h3>
+            <p>Requires explicit authorization attestation, validates exact/wildcard domains and bounded CIDRs, enforces exclusions first, checks redirect hops, and blocks cloud metadata endpoints.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">03 · Tool Runner</div>
+            <h3>Allowlisted Safe Execution</h3>
+            <p>Zero AI-generated shell strings. Runs structured Pydantic-validated argv via <code>create_subprocess_exec</code> with CPU/FD/memory limits, timeouts, and process-group cancellation.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">04 · AI Layer</div>
+            <h3>Provider-Independent LLM</h3>
+            <p>Supports OpenAI, Anthropic, and OpenAI-compatible endpoints (Ollama/vLLM) with Fernet-encrypted keys. Runs an honest local deterministic engine when no key is configured.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">05 · Intelligence</div>
+            <h3>NVD, CISA KEV &amp; CVSS v3.1</h3>
+            <p>Exact FIRST.org CVSS v3.1 base-score calculator, curated MITRE CWE catalog, live NIST NVD CVE 2.0 lookups, CISA KEV syncing, and fingerprint-based deduplication.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">06 · Deliverables</div>
+            <h3>Multi-Format Reporting</h3>
+            <p>Compiles executive summaries, asset inventories, findings, SHA-256 evidence references, and remediation guidance into PDF (ReportLab), HTML (autoescaped), JSON, and CSV.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Specialized Agents -->
+    <section id="agents" class="section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Orchestration</span>
+          <h2>Six specialized assessment agents.</h2>
+          <p>Each agent operates within a persistent state machine and records reasoning, inputs, tool executions, and structured outputs.</p>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="card agent-card">
+            <span class="badge passive">Agent 1 · Passive</span>
+            <h3>Reconnaissance Agent</h3>
+            <p>Passive DNS (<code>A/AAAA/CNAME/MX/TXT/NS/SOA</code> + SPF/DMARC), HTTP probing, TLS certificate/SAN extraction, and Wappalyzer-compatible technology fingerprinting.</p>
+          </article>
+          <article class="card agent-card">
+            <span class="badge low">Agent 2 · Web</span>
+            <h3>Web Security Assessment Agent</h3>
+            <p>Checks HSTS, CSP, X-Frame-Options, CORS, cookie flags, version disclosure headers, exposed API schemas, TLS posture, and approved scanners (Nikto, Nuclei, testssl, ZAP).</p>
+          </article>
+          <article class="card agent-card">
+            <span class="badge active">Agent 3 · Approval-Gated</span>
+            <h3>Network Security Assessment Agent</h3>
+            <p>Executes conservative TCP connect service/version discovery (Nmap <code>-sT -Pn -T3</code>) and bounded rate-limited Masscan inside explicitly approved scope.</p>
+          </article>
+          <article class="card agent-card">
+            <span class="badge passive">Agent 4 · Intel</span>
+            <h3>Vulnerability Intelligence Agent</h3>
+            <p>Normalizes findings, deduplicates records, maps CWE/CVSS v3.1 scores, checks cached CISA KEV status, and isolates untrusted target data before optional LLM synthesis.</p>
+          </article>
+          <article class="card agent-card">
+            <span class="badge low">Agent 5 · Safe</span>
+            <h3>Validation Agent</h3>
+            <p>Non-destructively re-verifies headers, disclosure banners, and TLS posture. Never sends exploit payloads or mutates target data; ambiguous hits stay <code>manual_review_required</code>.</p>
+          </article>
+          <article class="card agent-card">
+            <span class="badge passive">Agent 6 · Output</span>
+            <h3>Reporting Agent</h3>
+            <p>Generates reproducible executive and technical reports with severity distributions, asset tables, safe reproduction steps, and remediation roadmaps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 9-Stage Workflow -->
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">State Machine</span>
+          <h2>Interactive 9-stage assessment workflow.</h2>
+          <p>Select any stage to inspect what HackGPT enforces, executes, and persists.</p>
+        </div>
+
+        <div class="stepper" id="workflowStepper" role="tablist" aria-label="Assessment workflow stages"></div>
+        <div class="stage-detail" id="stageDetail" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Tool Registry -->
+    <section id="tools" class="section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Tool Registry</span>
+          <h2>Allowlisted integrations with live probing.</h2>
+          <p>HackGPT probes host binaries at runtime and distinguishes incompatible executables (such as Python’s <code>httpx</code> CLI vs. ProjectDiscovery <code>httpx</code>).</p>
+        </div>
+
+        <div class="filter-bar" id="toolFilters" role="group" aria-label="Filter tools by risk level">
+          <button class="filter-btn active" data-filter="all">All (13)</button>
+          <button class="filter-btn" data-filter="passive">Passive</button>
+          <button class="filter-btn" data-filter="low">Low Risk</button>
+          <button class="filter-btn" data-filter="active">Active (Approval)</button>
+          <button class="filter-btn" data-filter="intrusive">Intrusive (Approval)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tool-table">
+            <thead>
+              <tr>
+                <th>Tool ID</th>
+                <th>Category</th>
+                <th>Execution Kind</th>
+                <th>Risk</th>
+                <th>Approval</th>
+                <th>Safe Defaults</th>
+              </tr>
+            </thead>
+            <tbody id="toolTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Model -->
+    <section id="security" class="section">
+      <div class="container split-grid">
+        <div>
+          <span class="section-kicker">Security &amp; Safety</span>
+          <h2>Engineered defensively from the kernel up.</h2>
+          <p class="lead-sm">Security controls are enforced in backend services, database schemas, and container configs—not just UI checkboxes.</p>
+          <ul class="check-list">
+            <li>Unconditional blocking of cloud metadata IPs (<code>169.254.169.254</code>, <code>metadata.google.internal</code>).</li>
+            <li>XML parser rejects <code>&lt;!ENTITY&gt;</code> declarations to prevent XXE during Nmap XML parsing.</li>
+            <li>Prompt-injection boundary wrappers (<code>&lt;untrusted_data&gt;</code>) isolate all external text from system rules.</li>
+            <li>Integration secrets and TOTP seeds encrypted at rest with Fernet; never returned to the frontend.</li>
+            <li>Worker container runs non-root with <code>cap_drop: [ALL]</code>, read-only rootfs, and <code>noexec,nosuid</code> <code>/tmp</code>.</li>
+            <li>Interrupted executions are marked <code>interrupted</code> on restart rather than blindly retried.</li>
+          </ul>
+        </div>
+        <div class="arch-box">
+          <div class="arch-title">System Topology</div>
+          <pre class="arch-pre">Browser (Next.js 15 App Router)
+         │  HTTP / WebSocket
+Nginx Reverse Proxy (CSP · Rate Limits)
+ ├── /api/v1/*    ──▶ FastAPI Backend
+ ├── /api/v1/ws/* ──▶ WebSocket Hub
+ └── /*           ──▶ Next.js Server
+                           │
+         ┌─────────────────┼─────────────────┐
+         ▼                 ▼                 ▼
+    PostgreSQL           Redis        Artifact Store
+    (28 tables)       (Queue/Cache)    (Local / S3)
+                           │
+                           ▼
+               Isolated Celery Worker
+             (Non-Root · Read-Only FS)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deploy / Quick Start -->
+    <section id="deploy" class="section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Deployment</span>
+          <h2>Run locally or deploy with Docker Compose.</h2>
+          <p>Zero hardcoded credentials. Copy <code>.env.example</code>, generate strong random secrets, and boot.</p>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="docker">Docker Compose</button>
+          <button class="tab-btn" data-tab="local">Local Dev (No Docker)</button>
+        </div>
+
+        <div class="code-panel active" id="tab-docker">
+          <div class="code-head">
+            <span>docker-compose.yml stack</span>
+            <button class="copy-btn" data-copy="cmdDocker">Copy</button>
+          </div>
+          <pre id="cmdDocker"><code>git clone https://github.com/yashab-cyber/HackGpt2.git
+cd HackGpt2
+cp .env.example .env
+
+# Generate strong SECRET_KEY and Fernet ENCRYPTION_KEY
+python3 -c "import secrets; print(secrets.token_urlsafe(48))"
+python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+
+docker compose up -d --build</code></pre>
+        </div>
+
+        <div class="code-panel" id="tab-local">
+          <div class="code-head">
+            <span>Backend (SQLite) + Frontend</span>
+            <button class="copy-btn" data-copy="cmdLocal">Copy</button>
+          </div>
+          <pre id="cmdLocal"><code>git clone https://github.com/yashab-cyber/HackGpt2.git
+cd HackGpt2
+
+# Backend
+cd backend &amp;&amp; pip install -r requirements.txt
+export DATABASE_URL="sqlite+aiosqlite:///./hackgpt.db"
+export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+alembic upgrade head
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+# Frontend (new terminal)
+cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
+        </div>
+
+        <div class="verify-strip">
+          <div class="verify-item"><strong>alembic upgrade head</strong><span>28 tables verified on SQLite</span></div>
+          <div class="verify-item"><strong>ruff check</strong><span>Backend &amp; workers clean</span></div>
+          <div class="verify-item"><strong>pytest --cov=app</strong><span>15/15 passed · 70% coverage</span></div>
+          <div class="verify-item"><strong>next build</strong><span>15/15 routes · Next.js 15</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/hackgpt-logo.png" alt="HackGPT" class="footer-logo" />
+        <div>
+          <strong>HackGPT</strong>
+          <p>Authorized AI-powered security assessment platform · MIT License</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/yashab-cyber/HackGpt2" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/yashab-cyber/HackGpt2/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://github.com/yashab-cyber/HackGpt2/blob/main/docs/architecture/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a>
+        <a href="https://github.com/yashab-cyber/HackGpt2/blob/main/docs/api/API.md" target="_blank" rel="noopener noreferrer">API Docs</a>
+        <a href="https://github.com/yashab-cyber/HackGpt2/blob/main/docs/security/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+        <a href="https://github.com/yashab-cyber" target="_blank" rel="noopener noreferrer">@yashab-cyber</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

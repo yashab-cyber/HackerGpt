@@ -97,9 +97,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col h-full">
       <div className="h-16 px-5 flex items-center justify-between border-b border-[#19222d]">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-lg bg-[#22ff88]/15 border border-[#22ff88]/40 flex items-center justify-center text-[#22ff88] font-mono font-bold text-sm">
-            H
-          </div>
+          <img
+            src="/hackgpt-logo.png"
+            alt="HackGPT logo"
+            className="w-9 h-9 object-contain shrink-0"
+          />
           <div>
             <div className="text-sm font-bold tracking-wide text-white leading-none">
               Hack<span className="text-[#22ff88]">GPT</span>
