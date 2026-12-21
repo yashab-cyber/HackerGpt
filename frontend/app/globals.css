@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --bg-root: #06090c;
+  --bg-surface: #0c1117;
+  --bg-elevated: #111821;
+  --border-subtle: #1c2530;
+  --border-strong: #273545;
+  --text-primary: #eef2f6;
+  --text-muted: #8b9bb0;
+  --accent: #22ff88;
+  --accent-dim: #10b981;
+  --accent-soft: rgba(34, 255, 136, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-root);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-root);
+}
+::-webkit-scrollbar-thumb {
+  background: #233040;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e4054;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(17, 24, 33, 0.94) 0%, rgba(12, 17, 23, 0.98) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.accent-glow {
+  box-shadow: 0 0 0 1px rgba(34, 255, 136, 0.2), 0 8px 24px -10px rgba(34, 255, 136, 0.25);
+}

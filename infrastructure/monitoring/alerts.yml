@@ -1,0 +1,17 @@
+groups:
+  - name: hackgpt_platform
+    rules:
+      - alert: HackGPTBackendDown
+        expr: up{job="hackgpt-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HackGPT backend API is unreachable"
+      - alert: HackGPTHighErrorRate
+        expr: hackgpt_requests_errors_total > 50
+        for: 5m
+        labels:
+          severity: high
+        annotations:
+          summary: "Elevated API error rate detected in HackGPT"

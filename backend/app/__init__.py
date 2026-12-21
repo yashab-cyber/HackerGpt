@@ -1,1 +1,1 @@
-"""NovaDroid FastAPI Backend Package."""
+"""HackGPT backend package."""

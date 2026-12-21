@@ -1,3 +1,0 @@
-<resources>
-    <string name="accessibility_service_desc">Reads visible non-password UI elements ONLY when you explicitly trigger Screen Intelligence. Never captures secretly or reads excluded apps.</string>
-</resources>

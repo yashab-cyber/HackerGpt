@@ -1,194 +1,250 @@
 <div align="center">
 
-<img src="public/logo.png" alt="NovaDroid Logo" width="140" />
+<img src="frontend/public/logo.svg" alt="HackGPT Logo" width="84" />
 
-# NovaDroid
+# HackGPT
 
-### Next-Generation Privacy-First Android AI Operating Companion
+### Authorized AI-Powered Security Assessment & Vulnerability Management Platform
 
-[![Release](https://img.shields.io/github/v/release/yashab-cyber/NovaDroid?style=for-the-badge&color=38BDF8)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0)
-[![Website](https://img.shields.io/badge/Website-novadroid--opal.vercel.app-34D399?style=for-the-badge)](https://novadroid-opal.vercel.app)
-[![Android](https://img.shields.io/badge/Android-API%2026%2B%20%7C%20Kotlin%20%26%20Compose-818CF8?style=for-the-badge)](android/)
-[![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20PostgreSQL-0284C7?style=for-the-badge)](backend/)
-[![X](https://img.shields.io/badge/X-@yashabcyber7-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yashabcyber7)
+![Version](https://img.shields.io/badge/Version-v2.0.0-22ff88?style=flat-square&labelColor=0c1117)
+![Backend](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python%203.12%2B-10b981?style=flat-square&labelColor=0c1117)
+![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015%20%7C%20TypeScript-38bdf8?style=flat-square&labelColor=0c1117)
+![Database](https://img.shields.io/badge/DB-PostgreSQL%20%7C%20SQLite-60a5fa?style=flat-square&labelColor=0c1117)
+![License](https://img.shields.io/badge/License-MIT-e2e8f0?style=flat-square&labelColor=0c1117)
 
-**[Live Website (Vercel)](https://novadroid-opal.vercel.app) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber7)](https://x.com/yashabcyber7)**
-
-**CA:** `CmnBn88C7h9XngaT9eaiuETBFFC5LdNip4w7gWZppump`
+**[Architecture](docs/architecture/ARCHITECTURE.md) · [API Reference](docs/api/API.md) · [Deployment Guide](docs/deployment/DEPLOYMENT.md) · [Security Model](docs/security/SECURITY.md) · [Changelog](CHANGELOG.md)**
 
 </div>
 
 ---
 
-> **Customizing the Logo:** Upload or replace [`public/logo.png`](public/logo.png) directly on GitHub (`512x512`+ transparent PNG recommended) and sync to `website/public/logo.png`. This README, the Next.js site on Vercel, GitHub Pages, and Android assets share the NovaDroid brand logo.
+> **Authorized Use Only:** HackGPT is built strictly for authorized security assessments, defensive AppSec reviews, bug bounty programs, and controlled lab environments. It enforces explicit authorization attestation, strict scope allowlists, SSRF/metadata blocking, human approval gates for active testing, non-destructive validation defaults, and full audit logging. Do not run HackGPT against any system without explicit written permission.
 
 ---
 
-## Table of Contents
+## Overview
 
-- [Vision](#vision)
-- [Core Capabilities](#core-capabilities)
-- [8 Production UI Screens](#8-production-ui-screens)
-- [System Architecture](#system-architecture)
-- [Quick Start](#quick-start)
-- [Testing & Verification](#testing--verification)
-- [Security & Privacy Guarantees](#security--privacy-guarantees)
-- [Documentation](#documentation)
+HackGPT combines a dark-first Next.js security operations dashboard, a multi-tenant FastAPI backend with RBAC and TOTP MFA, a provider-independent AI agent orchestrator, an allowlisted security tool execution framework, vulnerability intelligence integrations (NIST NVD, CISA KEV, MITRE CWE, CVSS v3.1), safe non-destructive validation, and multi-format reporting (PDF, HTML, JSON, CSV).
+
+Key design principles:
+- **Real integrations, zero fake data:** Dashboard KPIs, assets, findings, evidence, and reports come directly from PostgreSQL/SQLite. Missing scanner binaries or unconfigured LLM API keys are reported accurately instead of simulated.
+- **No arbitrary shell execution:** AI outputs never become shell commands. Every tool uses a strict allowlist, structured input validation, `create_subprocess_exec` (never `shell=True`), process resource limits, timeouts, and cancellation hooks.
+- **Defense in depth against prompt injection:** External responses, headers, and scanner output are isolated inside `<untrusted_data>` delimiters before entering any LLM prompt, and all tool invocations are independently re-validated against scope and risk tier.
 
 ---
 
-## Vision
-
-**NovaDroid** transforms an Android smartphone into a context-aware, privacy-respecting personal computing environment. Unlike stateless chatbots, NovaDroid combines:
-
-- **On-device and cloud AI intelligence** with automatic offline fallback.
-- **Persistent multi-layer personal memory** backed by vector semantic search and a Knowledge Graph.
-- **Explicit-consent screen understanding** using Android `MediaProjection`, ML Kit OCR, and safeguarded `AccessibilityService` inspection.
-- **Confirmation-gated Android automation** for apps, settings, reminders, notifications, messaging drafts, and multi-step routines.
-
----
-
-## Core Capabilities
-
-| Subsystem | What It Delivers |
-| --- | --- |
-| **Hybrid AI Engine** | Routes requests across built-in offline `NovaCore`, local GGUF/Ollama models (`Qwen 2.5`, `Llama 3.2`, `Gemma 2`), and cloud providers (`OpenAI`, `Anthropic`, `Gemini`, or FastAPI Proxy) based on complexity, privacy flags, connectivity, and routing policy (`AUTO`, `LOCAL_ONLY`, `CLOUD_PREFERRED`, `OFFLINE`). |
-| **3-Layer Personal Memory** | **Short-Term** rolling session context (24h TTL), **Long-Term** pinned/encrypted memories, and an entity-relation **Knowledge Graph** (`person`, `project`, `topic`, `url`) indexed with 128-dim normalized dense embeddings. Supports Markdown & JSON export. |
-| **Screen Intelligence** | On-demand foreground `MediaProjection` screenshot OCR (ML Kit), gallery screenshot OCR, and password-safe `AccessibilityService` UI tree analysis. Extracts URLs, emails, dates, and currency amounts with one-tap selective saving to Memory. |
-| **Android Automation Engine** | Executes user-confirmed intents: open installed apps, navigate Android Settings, schedule WorkManager notification reminders, launch websites, copy/share text, open prefilled SMS drafts, inspect/dismiss notifications, and run sequential multi-step `WorkflowPlan` routines. |
-| **Voice Intelligence** | Android `SpeechRecognizer` + configurable `TextToSpeech` (rate, pitch, auto-speak), instant playback interruption (barge-in), and opt-in foreground wake-phrase stripping. |
-| **Security & Privacy** | Android Keystore AES-256-GCM field encryption, `EncryptedSharedPreferences` for API keys, live Permission Dashboard, excluded app protections, auditable execution logs, and total local wipe (`LocalDataWiper`). |
-
----
-
-## 8 Production UI Screens
-
-Designed with a minimalist **Obsidian Neural** (dark) and **Luminous Quartz** (light) Material 3 system featuring adaptive `NavigationBar` / `NavigationRail`, an interactive **3-step Onboarding experience**, and custom `NovaDroidLogo` / `NeuralPulseOrb` branding:
-
-1. **Home / AI Chat** — Hybrid routing badges, RAG memory citations, inline confirmation cards, voice input, TTS barge-in, and per-turn strict local privacy lock.
-2. **Memory Center** — All / Long-Term / Short-Term / interactive `KnowledgeGraphCanvas` tabs, semantic search, create/edit/pin/delete, and Markdown/JSON export.
-3. **Screen Intelligence** — Consent-gated `MediaProjection` capture, photo picker OCR, armed Accessibility UI reader, entity extraction, and capture recall history.
-4. **Automation Center** — Quick Action launcher, Multi-Step Workflow Builder & Runner, live Notification Assistant digest, and execution audit history.
-5. **AI Model Manager** — Routing mode selector, Offline Mode toggle, local GGUF downloader with progress & SHA-256 verification, cloud switcher, and token/latency telemetry.
-6. **Project & Task Manager** — Priority-based project tracking with WorkManager 30-minute notification reminders.
-7. **Settings & Privacy** — Theme switcher, encrypted API key manager, live Permission Dashboard, excluded package list, voice sliders, FastAPI sync config, and two-step Delete All Local Data.
-8. **System Activity Dashboard** — Live network/WebSocket status, storage counters, token analytics, and auditable action log.
-
----
-
-## System Architecture
-
-```mermaid
-flowchart LR
-    UI["8 Compose Screens (:app, :feature-settings, :ui-components)"] --> Router["HybridAiRouter (:ai-engine)"]
-    Router --> Local["LocalInferenceEngine (:local-models)"]
-    Router --> Cloud["CloudAiOrchestrator (:cloud-ai)"]
-    Router --> Memory["MemoryRepository & KnowledgeGraph (:memory)"]
-    Screen["ScreenIntelligenceEngine (:screen-intelligence)"] --> Memory
-    UI --> Auto["AutomationEngine & WorkManager (:automation)"]
-    UI --> Voice["VoiceConversationController (:voice)"]
-    Memory --> DB["Room + DataStore + Keystore (:database, :security)"]
-    Cloud --> Net["OkHttp + WebSocket (:networking)"]
-    Net <--> Backend["FastAPI + PostgreSQL / SQLite (backend/)"]
-```
-
-### Repository Structure
+## Architecture
 
 ```text
-.
-├── android/                        # 14-module Android Studio Gradle project (AGP 8.5.2, Kotlin 1.9.24)
-│   ├── app/                        # Application entry, adaptive shell, Onboarding, Chat, Memory, Screen, Automation
-│   ├── core/                       # Immutable domain models, DispatcherProvider, AppResult, TextUtils
-│   ├── security/                   # CryptoManager (AES-256-GCM), SecureCredentialStore, PrivacyPolicyGuard, PermissionAuditor
-│   ├── database/                   # Room NovaDatabase (10 entities/DAOs), NovaPreferencesDataStore, LocalDataWiper
-│   ├── networking/                 # ConnectivityMonitor, CloudApiClients, NovaBackendClient (REST + WebSocket)
-│   ├── local-models/               # LocalModelRegistry, ModelDownloadManager, LocalInferenceEngine
-│   ├── cloud-ai/                   # CloudAiOrchestrator (OpenAI, Anthropic, Gemini, Backend Proxy)
-│   ├── ai-engine/                  # HybridAiRouter, IntentActionParser
-│   ├── memory/                     # EmbeddingEngine, KnowledgeGraphEngine, MemoryRepository
-│   ├── screen-intelligence/        # ScreenCaptureService, NovaAccessibilityService, ScreenIntelligenceEngine
-│   ├── automation/                 # AutomationEngine, ReminderWorker, NovaNotificationListenerService
-│   ├── voice/                      # SpeechToTextManager, TextToSpeechManager, VoiceConversationController
-│   ├── ui-components/              # NovaDroidTheme, NovaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, KnowledgeGraphCanvas
-│   └── feature-settings/           # AI Model Manager, Project & Task Manager, Settings & Privacy, System Activity Dashboard
-├── backend/                        # Python FastAPI service, REST + WebSocket hub, SQLAlchemy ORM, PostgreSQL DDL & pytest suite
-├── public/                         # Public brand logo assets (`public/logo.png`)
-├── website/                        # Next.js App Router website (hosted on Vercel)
-├── config/                         # Environment variable template (.env.example)
-├── docs/                           # Architecture, API, Database Schema, Build & Security guides
-└── docker-compose.yml              # FastAPI + PostgreSQL 16 containerized stack
+Browser (Next.js 15 App Router · TypeScript · Tailwind v4 · TanStack Query · Zustand · Recharts)
+        │  HTTP / WebSocket
+Nginx Reverse Proxy (rate limits · security headers · CSP)
+        ├── /api/v1/*    ──▶ FastAPI Backend (Auth · RBAC · ScopeValidator · Orchestrator · LLM Layer)
+        ├── /api/v1/ws/* ──▶ WebSocket Event Hub (live execution streaming)
+        └── /*           ──▶ Next.js Standalone Server
+                                     │
+                 ┌───────────────────┼───────────────────┐
+                 ▼                   ▼                   ▼
+       PostgreSQL / SQLite         Redis          Artifact Storage
+          (28 tables)        (queue & cache)       (Local / S3)
+                                     │
+                                     ▼
+                         Isolated Celery Worker
+                 (non-root · read-only fs · cap_drop ALL)
 ```
+
+---
+
+## Six Specialized Agents
+
+| Agent | Responsibility |
+|-------|----------------|
+| **Reconnaissance Agent** | Passive DNS records (`A`/`AAAA`/`CNAME`/`MX`/`TXT`/`NS`/`SOA` + SPF/DMARC), HTTP probing, security header/cookie inspection, TLS certificate/SAN analysis, and Wappalyzer-compatible technology fingerprinting. |
+| **Web Security Assessment Agent** | Evaluates security headers, CORS posture, cookie attributes, version disclosure headers, exposed API schemas (`/openapi.json`, `/swagger.json`), TLS weaknesses, and optional approval-gated web scanners (`nikto`, `nuclei`, `testssl.sh`, `owasp_zap`). |
+| **Network Security Assessment Agent** | Runs scope-validated, approval-gated TCP connect service/version discovery (`nmap`) and rate-limited `masscan` (when explicitly authorized), mapping exposed sensitive ports to risk findings. |
+| **Vulnerability Intelligence Agent** | Deduplicates findings by fingerprint, enriches MITRE CWE metadata, calculates exact FIRST.org CVSS v3.1 base scores, checks cached CISA KEV status, queries NIST NVD API 2.0, and synthesizes commentary (LLM when configured, or clearly labeled local deterministic engine). |
+| **Safe Validation Agent** | Performs non-destructive re-verification of headers, disclosure banners, and TLS state against the live authorized target. Never sends exploit payloads, modifies target data, or auto-confirms ambiguous scanner hits (`manual_review_required`). |
+| **Reporting Agent** | Compiles executive summaries, severity distributions, asset inventories, evidence chains, and remediation guidance into **PDF** (ReportLab), **HTML** (Jinja2 autoescaped), **JSON**, and **CSV**. |
+
+---
+
+## 9-Stage Assessment Workflow
+
+1. **Initialized** — Project, assessment, target, intensity, and explicit authorization attestation recorded.
+2. **Scope Validated** — Exact domain, dot-bounded wildcard, CIDR (`/24+` IPv4 / `/112+` IPv6), exclusion precedence, and SSRF checks verified.
+3. **Reconnaissance** — Passive DNS, HTTP probe, TLS inspection, and technology fingerprinting populate the attack surface inventory.
+4. **Planning** — Generates a structured step-by-step assessment plan with rationale and tool availability status.
+5. **Awaiting Approval** — Active/intrusive steps pause until an authorized operator approves or rejects them.
+6. **Security Testing** — Approved tools run with timeouts, resource limits, artifact persistence, and live WebSocket updates.
+7. **AI Analysis** — Normalizes findings, enriches CWE/KEV intelligence, and summarizes prioritized risk.
+8. **Safe Validation** — Re-verifies findings non-destructively and assigns validation/confidence status.
+9. **Reporting & Remediation Tracking** — Exports PDF/HTML/JSON/CSV deliverables, tracks remediation tasks (`open`, `acknowledged`, `fixed`, `retest_required`, `accepted_risk`), and supports historical assessment comparisons.
+
+Interrupted tasks are automatically marked `interrupted` on restart and are never blindly re-executed.
+
+---
+
+## Security Tool Registry
+
+Every tool is probed live from the host environment (`GET /api/v1/tools?refresh=true`). Missing binaries are reported as `not_installed`, and non-matching binaries (for example, Python's `httpx` CLI vs. ProjectDiscovery `httpx`) are flagged as `wrong_binary`.
+
+| Tool ID | Kind | Risk | Approval | Safe Defaults |
+|---------|------|------|----------|---------------|
+| `dns_recon` | Built-in Python (`dnspython`) | Passive | No | Read-only DNS + SPF/DMARC checks |
+| `http_probe` | Built-in Python (`httpx`) | Low | No | GET only, scope-checked redirects, header/cookie/tech checks |
+| `tls_inspect` | Built-in Python (`ssl` + `cryptography`) | Passive | No | Single standard TLS handshake & cert metadata |
+| `subfinder` | CLI | Passive | No | `-silent` passive OSINT |
+| `amass` | CLI | Passive | No | `enum -passive` only |
+| `theharvester` | CLI | Passive | No | Passive public sources only |
+| `pd_httpx` | CLI (ProjectDiscovery) | Low | No | Verified against `-version` banner |
+| `testssl` | CLI | Low | No | JSON output, conservative checks |
+| `nmap` | CLI | Active | **Yes** | `-sT -Pn -T3 --version-light -oX -` (safe XML parsing) |
+| `nikto` | CLI | Active | **Yes** | `-Tuning 2` (misconfig/info), `-maxtime` capped |
+| `nuclei` | CLI | Active | **Yes** | Non-destructive tags only; excludes `dos,exploit,intrusive,fuzz,bruteforce,rce` |
+| `owasp_zap` | CLI | Active | **Yes** | Baseline passive checks only |
+| `masscan` | CLI | Intrusive | **Yes** | Strictly rate-limited (`<= 500` pps) and CIDR-bounded |
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+|-------|-------------|
+| **Frontend** | Next.js 15 (App Router), TypeScript, Tailwind CSS v4, TanStack Query, Zustand, Recharts, Lucide React |
+| **Backend** | Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2.0 (async), Alembic, PyJWT, bcrypt, Cryptography (Fernet), ReportLab, Jinja2 |
+| **AI & Intel** | OpenAI SDK, Anthropic SDK, OpenAI-compatible endpoints (Ollama/vLLM), NIST NVD API 2.0, CISA KEV catalog, MITRE CWE, CVSS v3.1 |
+| **Data & Queue** | PostgreSQL 16 (production), SQLite via `aiosqlite` (local dev/tests), Redis 7, Celery, Local / S3-compatible object storage |
+| **Infra & QA** | Docker, Docker Compose, Nginx, Prometheus alerts, GitHub Actions CI, pytest + pytest-asyncio + coverage, Ruff, Playwright |
 
 ---
 
 ## Quick Start
 
-### 1. Install Android APK (Fastest)
-Download `app-debug.apk` directly from the **[NovaDroid v1.0.0 Release](https://github.com/yashab-cyber/NovaDroid/releases/tag/v1.0.0)** on an Android 8.0+ (`API 26+`) device.
+### Option 1: Docker Compose (Recommended for Production / VPS)
 
-### 2. Open & Build in Android Studio
 ```bash
-git clone https://github.com/yashab-cyber/NovaDroid.git
-cd NovaDroid/android
-./gradlew testDebugUnitTest assembleDebug
+cp .env.example .env
+
+# Generate strong secrets and place them in .env:
+python3 -c "import secrets; print(secrets.token_urlsafe(48))"
+python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+
+docker compose up -d --build
 ```
-Or open the `android/` directory directly in **Android Studio** and run the `app` configuration (`minSdk 26`, `targetSdk 34`).
 
-### 3. Run the FastAPI Backend (Optional Cloud Sync)
+Services:
+- **Dashboard:** `http://localhost`
+- **API Docs (non-production):** `http://localhost/api/v1/docs`
+- **Health Check:** `http://localhost/api/v1/health`
 
-**Zero-Config Local Mode (SQLite):**
+### Option 2: Local Development (No Docker Required)
+
 ```bash
+# Backend
 cd backend
-cp ../config/.env.example .env
 pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+export DATABASE_URL="sqlite+aiosqlite:///./hackgpt.db"
+export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+alembic upgrade head
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+# Frontend (in another terminal)
+cd frontend
+npm install
+npm run dev
 ```
 
-**Production Mode (Docker + PostgreSQL 16):**
+Or run both together with `./scripts/dev.sh`.
+
+---
+
+## AI Provider Configuration
+
+HackGPT never hardcodes API keys. Configure providers via `.env` or encrypted per-organization settings under **Integrations**:
+
+| Variable | Description |
+|----------|-------------|
+| `LLM_PROVIDER` | `openai`, `anthropic`, `openai_compatible`, or `none` |
+| `LLM_MODEL` | Model identifier (e.g., `gpt-4o-mini`) |
+| `LLM_BASE_URL` | Required for `openai_compatible` endpoints (e.g., `http://localhost:11434/v1`) |
+| `OPENAI_API_KEY` | OpenAI API key |
+| `ANTHROPIC_API_KEY` | Anthropic API key |
+| `NVD_API_KEY` | Optional NIST NVD API key for higher rate limits |
+
+When no LLM key is configured, the UI honestly shows **LLM Unconfigured — Local Engine** and executes transparent deterministic logic backed by real database findings.
+
+---
+
+## Verification & Testing
+
 ```bash
-docker compose up --build
+# Backend lint & test suite
+cd backend
+ruff check app tests ../workers
+pytest -v --cov=app --cov-report=term-missing
+
+# Alembic migration check
+DATABASE_URL="sqlite+aiosqlite:///./mig_check.db" alembic upgrade head && rm -f ./mig_check.db
+
+# Frontend typecheck & production build
+cd frontend
+npx tsc --noEmit
+npm run build
 ```
-In the Android app under **Settings & Privacy**, set Backend URL to `http://10.0.2.2:8000` (emulator) or your LAN/HTTPS backend host.
+
+Verified on initial v2.0.0 release build:
+- Alembic migration (`alembic upgrade head`): all 28 tables created cleanly on SQLite.
+- `ruff check app tests ../workers`: all checks passed.
+- `pytest`: **15/15 passed** (**70% coverage**), covering auth/MFA/API-keys/RBAC/multi-tenant isolation, scope/SSRF/metadata blocking, XXE rejection, scanner parsers, tool registry probing, allowlist/approval gates, prompt-injection guards, CVSS v3.1 reference vectors, encrypted secrets, and an end-to-end loopback assessment producing PDF/HTML/JSON/CSV reports.
+- `next build` (`Next.js 15.5.31`): compiled cleanly, TypeScript valid, **15/15 routes** generated.
+
+> **Environment note:** Docker Compose runtime, live PostgreSQL/Redis/Celery services, live external LLM/NVD/KEV API calls, and Playwright browser execution (`frontend/e2e/hackgpt.spec.ts`) were not executed in the local build environment without Docker/Redis/external keys.
 
 ---
 
-## Testing & Verification
+## Repository Structure
 
-- **Android Unit Tests & APK Build**:
-  ```bash
-  cd android && ./gradlew testDebugUnitTest assembleDebug
-  ```
-  Verified 5/5 Gradle unit test suites passing (`TextUtilsTest`, `PrivacyPolicyGuardTest`, `EmbeddingEngineTest`, `IntentActionParserTest`, `LocalInferenceEngineTest`) and clean APK assembly (`app-debug.apk`).
-- **Backend Integration & WebSocket Tests**:
-  ```bash
-  cd backend && pytest -v
-  ```
-  Verified 5/5 pytest integration tests passing across health/models, memory/knowledge-graph RAG chat, screen consent gating, automation confirmation gating, projects, privacy wipe, and WebSocket streaming.
+```text
+.
+├── backend/
+│   ├── app/
+│   │   ├── api/            # Versioned /api/v1 REST routes & WebSocket endpoint
+│   │   ├── agents/         # 6 specialized agents + context-aware AI assistant
+│   │   ├── core/           # Config, DB, Fernet crypto, TOTP, JWT, storage, Celery
+│   │   ├── integrations/   # LLM abstraction, NVD, CISA KEV, CWE, CVSS v3.1
+│   │   ├── models/         # 28 SQLAlchemy 2.0 UUID multi-tenant models
+│   │   ├── orchestrator/   # Persistent 9-stage state machine & WS event hub
+│   │   ├── reporting/      # PDF, HTML, JSON, CSV report generator
+│   │   ├── schemas/        # Pydantic v2 request/response contracts
+│   │   ├── security/       # ScopeValidator, SSRF guard, prompt guard, RBAC, audit
+│   │   └── tools/          # Live tool registry, safe executor, scanner parsers
+│   ├── migrations/         # Alembic migrations
+│   └── tests/              # pytest unit & integration test suite
+├── frontend/
+│   ├── app/                # Next.js 15 App Router pages (auth + 10 workspace routes)
+│   ├── components/         # UI primitives & responsive SecOps app shell
+│   ├── hooks/              # WebSocket live updates hook
+│   ├── services/           # Typed API client with refresh rotation
+│   ├── stores/             # Zustand auth state store
+│   ├── types/              # Shared TypeScript interfaces
+│   └── e2e/                # Playwright smoke tests
+├── workers/                # Container sandbox config, normalizer, Celery tasks
+├── infrastructure/         # Dockerfiles, Nginx config, Prometheus alerts
+├── docs/                   # Architecture, API, Deployment, Security docs
+├── scripts/                # Local dev & PostgreSQL backup scripts
+├── docker-compose.yml
+├── .env.example
+└── LICENSE
+```
 
 ---
 
-## Security & Privacy Guarantees
+## Security & Responsible Use
 
-- **Zero Covert Screen Capture**: `ScreenCaptureService` activates only on explicit user action with a visible OS foreground notification.
-- **No Password Inspection**: `NovaAccessibilityService` discards password nodes (`isPassword == true`) and never persists screen text automatically.
-- **Confirmation-Gated Actions**: Sensitive automation actions require explicit confirmation in `ActionConfirmationDialog` and cannot execute without authorization.
-- **Local-First Defaults**: Cloud screen analysis is disabled (`false`) by default; sensitive memories and API keys are AES-256 encrypted locally.
+- Never scan infrastructure you do not own or lack explicit written permission to test.
+- Review [docs/security/SECURITY.md](docs/security/SECURITY.md) for deployment hardening guidance (strong `SECRET_KEY`/`ENCRYPTION_KEY`, `APP_ENV=production`, `ALLOW_LOCAL_TARGETS=false`, TLS termination, and non-root isolated workers).
+- Secrets are encrypted with Fernet at rest and masked/omitted from API responses. API keys are stored strictly as SHA-256 hashes.
 
----
+## License
 
-## Documentation
-
-- [Architecture Guide](docs/ARCHITECTURE.md)
-- [REST & WebSocket API Reference](docs/API.md)
-- [Database Schema Reference](docs/DATABASE_SCHEMA.md)
-- [Build & Configuration Guide](docs/BUILD_AND_RUN.md)
-- [Security & Privacy Architecture](docs/SECURITY_PRIVACY.md)
-
----
-
-## Author & Connect
-
-- **Creator**: [Yashab Alam (`yashab-cyber`)](https://github.com/yashab-cyber)
-- **X (Twitter)**: [@yashabcyber7](https://x.com/yashabcyber7)
-- **Website (Vercel)**: [https://novadroid-opal.vercel.app](https://novadroid-opal.vercel.app)
-- **GitHub Pages Mirror**: [https://yashab-cyber.github.io/NovaDroid/](https://yashab-cyber.github.io/NovaDroid/)
+Licensed under the [MIT License](LICENSE).

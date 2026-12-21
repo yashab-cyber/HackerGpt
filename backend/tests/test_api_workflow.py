@@ -1,169 +1,143 @@
-"""End-to-end backend tests covering chat, routing, RAG memory, knowledge graph, screen consent, automation, projects, and wipe."""
+import json
 
-import pytest
+from sqlalchemy import select
 
-
-@pytest.mark.asyncio
-async def test_health_and_model_registry(api_client):
-    health = await api_client.get("/health")
-    assert health.status_code == 200
-    assert health.json()["status"] == "ok"
-
-    models = await api_client.get("/api/v1/models")
-    assert models.status_code == 200
-    items = models.json()
-    assert len(items) >= 6
-    assert any(m["id"] == "nova-core-offline" and m["is_downloaded"] for m in items)
-
-    switched = await api_client.post("/api/v1/models/switch", json={"model_id": "gemini-2.0-flash"})
-    assert switched.status_code == 200
-    assert switched.json()["is_active"] is True
+from app.models.identity import Integration
+from app.orchestrator.state_machine import recover_interrupted_executions
+from tests.conftest import register_user
 
 
-@pytest.mark.asyncio
-async def test_memory_crud_semantic_search_knowledge_graph_and_rag_chat(api_client):
-    mem_resp = await api_client.post(
-        "/api/v1/memories",
+async def test_full_authorized_assessment_workflow_and_reports(client, loopback_server, test_session_factory):
+    reg = await register_user(client, "lead@secops.example", "SecOps Corp")
+    headers = {"Authorization": f"Bearer {reg['access_token']}"}
+
+    # 1. Create project
+    p = await client.post("/api/v1/projects", headers=headers, json={"name": "Loopback Lab", "environment": "lab"})
+    assert p.status_code == 201
+    pid = p.json()["id"]
+
+    # 2. Create authorized assessment targeting real local loopback fixture
+    a = await client.post(
+        "/api/v1/assessments",
+        headers=headers,
         json={
-            "layer": "long_term",
-            "category": "project",
-            "title": "Project Atlas",
-            "content": "Meeting with Maya Chen about Project Atlas Kubernetes deployment on Friday at 3 PM.",
-            "importance": 0.9,
-            "pinned": True,
-            "tags": ["atlas", "kubernetes", "maya"],
+            "project_id": pid,
+            "name": "Lab Web Review",
+            "objective": "Verify headers, tech detection, CORS, cookies, and reporting.",
+            "primary_target": loopback_server,
+            "intensity": "balanced",
+            "authorization_confirmed": True,
+            "authorization_statement": "Internal automated test fixture authorization.",
+            "allow_active_scanning": False,
+            "allow_local_targets": True,
         },
     )
-    assert mem_resp.status_code == 201
-    mem_id = mem_resp.json()["id"]
+    assert a.status_code == 201, a.text
+    aid = a.json()["id"]
 
-    search_resp = await api_client.post(
-        "/api/v1/memories/search",
-        json={"query": "When is the Kubernetes meeting for Atlas?", "limit": 5},
+    # 3. Validate scope
+    vs = await client.post(f"/api/v1/assessments/{aid}/validate-scope", headers=headers)
+    assert vs.status_code == 200
+    assert vs.json()["validated"] is True
+    assert vs.json()["stage"] == "scope_validated"
+
+    # 4. Run REAL passive reconnaissance against loopback fixture
+    rec = await client.post(f"/api/v1/assessments/{aid}/recon", headers=headers)
+    assert rec.status_code == 200, rec.text
+    assert rec.json()["technologies_found"] >= 2
+
+    # 5. Fetch workspace details & verify real findings derived from loopback headers
+    detail = (await client.get(f"/api/v1/assessments/{aid}", headers=headers)).json()
+    tech_names = {t["name"] for t in detail["technologies"]}
+    assert "Nginx" in tech_names
+    assert "Express.js" in tech_names
+    assert "Next.js" in tech_names
+    titles = " ".join(f["title"] for f in detail["findings"])
+    assert "Content-Security-Policy" in titles
+    assert "CORS" in titles
+    assert "Disclosure" in titles
+    assert "/openapi.json" in titles
+
+    # 6. Run AI Analysis (honestly deterministic without LLM key)
+    analysis = (await client.post(f"/api/v1/assessments/{aid}/analyze", headers=headers)).json()
+    assert analysis["mode"] == "local_deterministic"
+    assert analysis["llm_configured"] is False
+
+    # 7. Run Safe Validation (re-checks loopback HTTP headers non-destructively)
+    val = (await client.post(f"/api/v1/assessments/{aid}/validate-findings", headers=headers)).json()
+    assert val["confirmed"] >= 2
+
+    # 8. AI Assistant Chat returns separate tool cards and honest unconfigured banner
+    chat = await client.post(
+        "/api/v1/ai/chat",
+        headers=headers,
+        json={"assessment_id": aid, "message": "What technologies does this website use?"},
     )
-    assert search_resp.status_code == 200
-    hits = search_resp.json()
-    assert len(hits) >= 1
-    assert hits[0]["memory"]["id"] == mem_id
-    assert len(hits[0]["graph_neighbors"]) >= 1
+    assert chat.status_code == 200
+    meta = chat.json()["message"]["metadata"]
+    assert meta["llm_configured"] is False
+    assert len(meta["tool_cards"]) >= 1
+    assert "Next.js" in chat.json()["message"]["content"]
 
-    graph_resp = await api_client.get("/api/v1/memories/graph")
-    assert graph_resp.status_code == 200
-    graph = graph_resp.json()
-    assert len(graph["nodes"]) >= 2
-    assert len(graph["edges"]) >= 1
+    # 9. Generate & download PDF, HTML, JSON, CSV reports
+    for fmt in ("pdf", "html", "json", "csv"):
+        rep = await client.post("/api/v1/reports", headers=headers, json={"assessment_id": aid, "report_format": fmt})
+        assert rep.status_code == 201, rep.text
+        dl = await client.get(f"/api/v1/reports/{rep.json()['id']}/download", headers=headers)
+        assert dl.status_code == 200
+        if fmt == "pdf":
+            assert dl.content.startswith(b"%PDF-")
+        elif fmt == "html":
+            assert b"HackGPT Authorized Security Assessment Report" in dl.content
+        elif fmt == "json":
+            parsed = json.loads(dl.content)
+            assert parsed["metrics"]["total_findings"] >= 4
+        elif fmt == "csv":
+            assert b"Title,Severity,CVSS" in dl.content
 
-    chat_resp = await api_client.post(
-        "/api/v1/chat",
-        json={
-            "message": "What do you remember about Project Atlas and remind me to open https://example.com",
-            "offline_mode": True,
-            "use_memory_rag": True,
-        },
-    )
-    assert chat_resp.status_code == 200
-    chat = chat_resp.json()
-    assert chat["route_target"] == "local"
-    assert chat["model_used"] == "nova-core-offline"
-    assert "Project Atlas" in chat["reply"]
-    assert len(chat["retrieved_memories"]) >= 1
-    assert any(a["action_type"] == "launch_website" for a in chat["proposed_actions"])
-
-    # Update & Export
-    patch_resp = await api_client.patch(f"/api/v1/memories/{mem_id}", json={"importance": 0.95})
-    assert patch_resp.status_code == 200
-    assert patch_resp.json()["importance"] == 0.95
-
-    md_export = await api_client.get("/api/v1/memories/export?format=markdown")
-    assert md_export.status_code == 200
-    assert "Project Atlas" in md_export.text
-
-    del_resp = await api_client.delete(f"/api/v1/memories/{mem_id}")
-    assert del_resp.status_code == 200
-
-
-@pytest.mark.asyncio
-async def test_screen_consent_gate_and_automation_confirmation_gate(api_client):
-    denied = await api_client.post(
-        "/api/v1/screen/analyze",
-        json={
-            "consent_granted": False,
-            "app_package": "com.android.chrome",
-            "app_label": "Chrome",
-            "extracted_text": "Private bank statement",
-        },
-    )
-    assert denied.status_code == 403
-
-    allowed = await api_client.post(
-        "/api/v1/screen/analyze",
-        json={
-            "consent_granted": True,
-            "app_package": "com.android.chrome",
-            "app_label": "Chrome",
-            "extracted_text": "Invoice due Dec 15 for $450.00. Contact billing@acme.io or https://acme.io/pay",
-            "save_to_memory": True,
-        },
-    )
-    assert allowed.status_code == 200
-    data = allowed.json()
-    assert data["screen_type"] == "webpage"
-    assert data["saved_memory_id"] is not None
-    assert any("billing@acme.io" in item for item in data["important_items"])
-
-    # Sensitive automation without confirmation must return 403
-    blocked_auto = await api_client.post(
-        "/api/v1/automation/execute",
-        json={"action_type": "draft_message", "target": "sms", "params": {"body": "Hi"}, "confirmed_by_user": False},
-    )
-    assert blocked_auto.status_code == 403
-
-    # Confirmed automation succeeds and logs audit record
-    ok_auto = await api_client.post(
-        "/api/v1/automation/execute",
-        json={"action_type": "draft_message", "target": "sms", "params": {"body": "Hi"}, "confirmed_by_user": True},
-    )
-    assert ok_auto.status_code == 200
-    assert ok_auto.json()["status"] == "authorized"
-
-    history = await api_client.get("/api/v1/automation/history")
-    assert history.status_code == 200
-    assert len(history.json()) >= 2
-
-
-@pytest.mark.asyncio
-async def test_projects_dashboard_and_privacy_wipe(api_client):
-    proj = await api_client.post(
-        "/api/v1/projects",
-        json={"name": "NovaDroid Launch", "description": "Release prep", "priority": "high"},
-    )
-    assert proj.status_code == 201
-    pid = proj.json()["id"]
-
-    task = await api_client.post(
-        f"/api/v1/projects/{pid}/tasks",
-        json={"title": "Verify unit tests", "priority": "high", "reminder_enabled": True},
-    )
+    # 10. Remediation lifecycle & finding patch
+    fid = detail["findings"][0]["id"]
+    up = await client.patch(f"/api/v1/findings/{fid}", headers=headers, json={"remediation_status": "acknowledged"})
+    assert up.status_code == 200
+    task = await client.post(f"/api/v1/findings/{fid}/remediation", headers=headers, json={"title": "Deploy CSP"})
     assert task.status_code == 201
-    tid = task.json()["id"]
 
-    toggled = await api_client.patch(f"/api/v1/projects/tasks/{tid}", json={"completed": True})
-    assert toggled.status_code == 200
-    assert toggled.json()["completed"] is True
-
-    dash = await api_client.get("/api/v1/system/dashboard")
-    assert dash.status_code == 200
-    assert dash.json()["counts"]["projects"] >= 1
-
-    bad_wipe = await api_client.post("/api/v1/system/wipe", json={"confirm_phrase": "WRONG"})
-    assert bad_wipe.status_code == 400
-
-    wipe = await api_client.post(
-        "/api/v1/system/wipe",
-        json={"confirm_phrase": "DELETE_ALL_NOVADROID_DATA"},
+    # 11. Plan & Approval workflow (rejected cleanly leaves state paused)
+    plan = await client.post(f"/api/v1/assessments/{aid}/plan", headers=headers)
+    assert plan.status_code == 200
+    assert plan.json()["requires_human_approval"] is True
+    rej = await client.post(
+        f"/api/v1/assessments/{aid}/approve",
+        headers=headers,
+        json={"approval_id": plan.json()["approval_id"], "decision": "rejected", "decision_note": "Defer"},
     )
-    assert wipe.status_code == 200
-    assert wipe.json()["wiped"] is True
+    assert rej.status_code == 200
 
-    dash_after = await api_client.get("/api/v1/system/dashboard")
-    assert dash_after.json()["counts"]["projects"] == 0
+    # 12. Dashboard reflects REAL DB counts
+    dash = (await client.get("/api/v1/dashboard/summary", headers=headers)).json()
+    assert dash["total_assessments"] == 1
+    assert dash["total_vulnerabilities"] >= 4
+
+    # 13. Integration secrets stored encrypted and never returned in API
+    save_int = await client.put(
+        "/api/v1/integrations/openai",
+        headers=headers,
+        json={"enabled": True, "public_settings": {"model": "gpt-4o-mini"}, "secrets": {"api_key": "sk-super-secret-xyz"}},
+    )
+    assert save_int.status_code == 200
+    listed = (await client.get("/api/v1/integrations", headers=headers)).json()
+    assert "sk-super-secret-xyz" not in json.dumps(listed)
+    async with test_session_factory() as db:
+        row = (await db.execute(select(Integration).where(Integration.provider == "openai"))).scalar_one()
+        assert "sk-super-secret-xyz" not in row.encrypted_config
+
+    # 14. Startup recovery handles interrupted executions gracefully
+    async with test_session_factory() as db:
+        recov = await recover_interrupted_executions(db)
+        assert isinstance(recov["tools_interrupted"], int)
+
+    # 15. Audit logs & health check
+    logs = await client.get("/api/v1/audit-logs", headers=headers)
+    assert logs.status_code == 200 and len(logs.json()) >= 5
+    health = await client.get("/api/v1/health")
+    assert health.status_code == 200 and health.json()["status"] == "healthy"
