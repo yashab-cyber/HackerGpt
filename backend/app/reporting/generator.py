@@ -45,7 +45,7 @@ _HTML_TEMPLATE = Environment(autoescape=select_autoescape(["html", "xml"])).from
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">HackGPT Authorized Security Assessment Report</div>
+  <div class="brand">HackerGPT Authorized Security Assessment Report</div>
   <h1>{{ title }}</h1>
   <p class="muted">Target: <code>{{ assessment.primary_target }}</code> · Stage: {{ assessment.stage }} · Generated: {{ generated_at }}</p>
 
@@ -126,7 +126,7 @@ def compute_metrics(findings: list[dict[str, Any]], assets_count: int = 0) -> di
 
 def build_executive_summary(assessment: dict[str, Any], metrics: dict[str, Any]) -> str:
     return (
-        f"HackGPT completed an authorized security assessment of {assessment.get('primary_target', 'the target')} "
+        f"HackerGPT completed an authorized security assessment of {assessment.get('primary_target', 'the target')} "
         f"(project assessment '{assessment.get('name', '')}'). "
         f"Across {metrics['assets_count']} discovered asset(s), {metrics['total_findings']} finding(s) were recorded: "
         f"{metrics['critical']} critical, {metrics['high']} high, {metrics['medium']} medium, "
@@ -230,7 +230,7 @@ def generate_report_bytes(
     mono_style = ParagraphStyle("HMono", parent=styles["Code"], fontSize=8, leading=10)
 
     story = [
-        Paragraph("HackGPT — Authorized Security Assessment Report", styles["Normal"]),
+        Paragraph("HackerGPT — Authorized Security Assessment Report", styles["Normal"]),
         Paragraph(_xml_esc(title), title_style),
         Paragraph(
             f"Target: <b>{_xml_esc(assessment.get('primary_target'))}</b> | "

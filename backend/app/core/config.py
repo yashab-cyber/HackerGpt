@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    APP_NAME: str = "HackGPT"
+    APP_NAME: str = "HackerGPT"
     APP_ENV: str = "development"
     APP_VERSION: str = "2.0.0"
     DEBUG: bool = False
@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     SECRET_KEY: str = Field(default_factory=lambda: secrets.token_urlsafe(48))
     ENCRYPTION_KEY: str = ""
 
-    DATABASE_URL: str = "sqlite+aiosqlite:///./hackgpt.db"
+    DATABASE_URL: str = "sqlite+aiosqlite:///./hackergpt.db"
 
     REDIS_URL: str = ""
     CELERY_BROKER_URL: str = ""
@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     AWS_SECRET_ACCESS_KEY: str = ""
 
     EXECUTION_MODE: str = "local_restricted"  # local_restricted | docker_sandbox
-    TOOL_DOCKER_IMAGE: str = "hackgpt-worker:latest"
+    TOOL_DOCKER_IMAGE: str = "hackergpt-worker:latest"
     DEFAULT_TOOL_TIMEOUT_SECONDS: int = 120
     MAX_TOOL_TIMEOUT_SECONDS: int = 600
     ALLOW_LOCAL_TARGETS: bool = False

@@ -358,7 +358,7 @@ async def health(db: AsyncSession = Depends(get_db)):
     settings = get_settings()
     return {
         "status": "healthy" if db_ok else "degraded",
-        "service": "HackGPT",
+        "service": "HackerGPT",
         "version": settings.APP_VERSION,
         "database": "connected" if db_ok else "error",
         "timestamp": datetime.now(UTC).isoformat(),
@@ -372,11 +372,11 @@ async def metrics(db: AsyncSession = Depends(get_db)):
     a_cnt = int(await db.scalar(select(func.count(Assessment.id))) or 0)
     f_cnt = int(await db.scalar(select(func.count(Finding.id))) or 0)
     lines = [
-        "# HELP hackgpt_assessments_total Total assessments in database",
-        "# TYPE hackgpt_assessments_total gauge",
-        f"hackgpt_assessments_total {a_cnt}",
-        "# HELP hackgpt_findings_total Total findings in database",
-        "# TYPE hackgpt_findings_total gauge",
-        f"hackgpt_findings_total {f_cnt}",
+        "# HELP hackergpt_assessments_total Total assessments in database",
+        "# TYPE hackergpt_assessments_total gauge",
+        f"hackergpt_assessments_total {a_cnt}",
+        "# HELP hackergpt_findings_total Total findings in database",
+        "# TYPE hackergpt_findings_total gauge",
+        f"hackergpt_findings_total {f_cnt}",
     ]
     return PlainTextResponse("\n".join(lines) + "\n")

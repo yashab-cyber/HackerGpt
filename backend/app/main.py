@@ -18,7 +18,7 @@ from app.models.execution import Agent, Tool
 from app.orchestrator.state_machine import recover_interrupted_executions
 from app.tools.registry import tool_registry
 
-logger = logging.getLogger("hackgpt")
+logger = logging.getLogger("hackergpt")
 
 
 async def _seed_catalogs() -> None:
@@ -68,7 +68,7 @@ async def lifespan(_app: FastAPI):
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="HackGPT API",
+        title="HackerGPT API",
         version=settings.APP_VERSION,
         docs_url=None if settings.is_production else "/api/v1/docs",
         openapi_url=None if settings.is_production else "/api/v1/openapi.json",

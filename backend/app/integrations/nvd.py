@@ -15,7 +15,7 @@ class NVDClient:
 
     async def lookup_cve(self, cve_id: str) -> dict[str, Any]:
         cid = cve_id.strip().upper()
-        headers = {"User-Agent": "HackGPT-VulnIntel/1.0"}
+        headers = {"User-Agent": "HackerGPT-VulnIntel/1.0"}
         if self.api_key:
             headers["apiKey"] = self.api_key
         try:
@@ -33,7 +33,7 @@ class NVDClient:
             return {"ok": False, "error": f"NVD lookup unavailable: {exc}", "cve_id": cid}
 
     async def search_by_keyword(self, keyword: str, limit: int = 5) -> dict[str, Any]:
-        headers = {"User-Agent": "HackGPT-VulnIntel/1.0"}
+        headers = {"User-Agent": "HackerGPT-VulnIntel/1.0"}
         if self.api_key:
             headers["apiKey"] = self.api_key
         try:

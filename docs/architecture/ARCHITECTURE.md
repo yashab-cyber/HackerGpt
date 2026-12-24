@@ -1,4 +1,4 @@
-# HackGPT Architecture
+# HackerGPT Architecture
 
 ## System Overview
 

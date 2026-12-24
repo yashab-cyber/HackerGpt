@@ -1,8 +1,8 @@
 # Changelog
 
-## v2.0.0 — HackGPT Initial Release
+## v2.0.0 — HackerGPT Initial Release
 
-Complete architectural pivot from NovaDroid to **HackGPT**, an authorized AI-powered security assessment and vulnerability management platform.
+Complete architectural pivot from NovaDroid to **HackerGPT**, an authorized AI-powered security assessment and vulnerability management platform.
 
 ### Highlights
 

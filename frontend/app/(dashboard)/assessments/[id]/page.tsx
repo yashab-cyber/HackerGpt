@@ -88,7 +88,7 @@ export default function AssessmentWorkspacePage() {
         method: "POST",
         body: JSON.stringify({ assessment_id: id, report_format: format }),
       });
-      await downloadAuthenticated(`/reports/${r.id}/download`, `hackgpt-report-${id}.${format}`);
+      await downloadAuthenticated(`/reports/${r.id}/download`, `hackergpt-report-${id}.${format}`);
     });
   }
 

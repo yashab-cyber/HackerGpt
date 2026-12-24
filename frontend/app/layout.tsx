@@ -3,12 +3,12 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
-  title: "HackGPT — Authorized AI Security Assessment Platform",
+  title: "HackerGPT — Authorized AI Security Assessment Platform",
   description:
     "AI-powered penetration testing assistant, attack surface inventory, vulnerability intelligence, safe validation, and professional security reporting.",
   icons: {
-    icon: "/hackgpt-logo.png",
-    apple: "/hackgpt-logo.png",
+    icon: "/hackergpt-logo.png",
+    apple: "/hackergpt-logo.png",
   },
 };
 

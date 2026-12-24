@@ -1,4 +1,4 @@
-"""HackGPT context-aware AI assistant backed by real assessment data and tool cards."""
+"""HackerGPT context-aware AI assistant backed by real assessment data and tool cards."""
 
 import json
 import uuid

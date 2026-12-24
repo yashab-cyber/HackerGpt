@@ -40,6 +40,6 @@ def verify_totp(secret: str, code: str, window: int = 1, step: int = 30) -> bool
     return False
 
 
-def build_otpauth_uri(secret: str, account_email: str, issuer: str = "HackGPT") -> str:
+def build_otpauth_uri(secret: str, account_email: str, issuer: str = "HackerGPT") -> str:
     label = quote(f"{issuer}:{account_email}")
     return f"otpauth://totp/{label}?secret={secret}&issuer={quote(issuer)}&algorithm=SHA1&digits=6&period=30"

@@ -3,18 +3,18 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-hackgpt}
-      POSTGRES_USER: ${POSTGRES_USER:-hackgpt}
+      POSTGRES_DB: ${POSTGRES_DB:-hackergpt}
+      POSTGRES_USER: ${POSTGRES_USER:-hackergpt}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hackgpt} -d ${POSTGRES_DB:-hackgpt}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hackergpt} -d ${POSTGRES_DB:-hackergpt}"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - hackgpt_internal
+      - hackergpt_internal
 
   redis:
     image: redis:7-alpine
@@ -28,7 +28,7 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - hackgpt_internal
+      - hackergpt_internal
 
   backend:
     build:
@@ -38,7 +38,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-hackgpt}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-hackgpt}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-hackergpt}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-hackergpt}
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/2
@@ -61,8 +61,8 @@ services:
     security_opt:
       - no-new-privileges:true
     networks:
-      - hackgpt_internal
-      - hackgpt_edge
+      - hackergpt_internal
+      - hackergpt_edge
 
   worker:
     build:
@@ -72,7 +72,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-hackgpt}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-hackgpt}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-hackergpt}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-hackergpt}
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/2
@@ -94,8 +94,8 @@ services:
     cpus: 1.5
     mem_limit: 1g
     networks:
-      - hackgpt_internal
-      - hackgpt_scanner
+      - hackergpt_internal
+      - hackergpt_scanner
 
   frontend:
     build:
@@ -111,7 +111,7 @@ services:
     security_opt:
       - no-new-privileges:true
     networks:
-      - hackgpt_edge
+      - hackergpt_edge
 
   nginx:
     image: nginx:1.27-alpine
@@ -126,7 +126,7 @@ services:
     security_opt:
       - no-new-privileges:true
     networks:
-      - hackgpt_edge
+      - hackergpt_edge
 
 volumes:
   postgres_data:
@@ -134,7 +134,7 @@ volumes:
   artifacts_data:
 
 networks:
-  hackgpt_internal:
+  hackergpt_internal:
     internal: true
-  hackgpt_edge:
-  hackgpt_scanner:
+  hackergpt_edge:
+  hackergpt_scanner:

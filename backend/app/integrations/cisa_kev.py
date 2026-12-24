@@ -14,7 +14,7 @@ class CISAKEVClient:
     async def fetch_catalog(self, limit: int = 200) -> dict[str, Any]:
         try:
             async with httpx.AsyncClient(timeout=20.0) as client:
-                r = await client.get(self.url, headers={"User-Agent": "HackGPT-KEV-Sync/1.0"})
+                r = await client.get(self.url, headers={"User-Agent": "HackerGPT-KEV-Sync/1.0"})
             if r.status_code != 200:
                 return {"ok": False, "error": f"CISA KEV returned HTTP {r.status_code}", "items": []}
             data = r.json()

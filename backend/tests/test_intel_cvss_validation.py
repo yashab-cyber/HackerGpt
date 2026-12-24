@@ -30,7 +30,7 @@ def test_cwe_catalog_and_prompt_guard():
 
 
 def test_worker_sandbox_flags_hardened():
-    cmd = build_docker_sandbox_args(image="hackgpt-worker:latest", tool_argv=["nmap", "-V"])
+    cmd = build_docker_sandbox_args(image="hackergpt-worker:latest", tool_argv=["nmap", "-V"])
     assert "--read-only" in cmd
     assert "--cap-drop=ALL" in cmd
     assert "--security-opt=no-new-privileges" in cmd

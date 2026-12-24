@@ -1,4 +1,4 @@
-# HackGPT API Reference
+# HackerGPT API Reference
 
 All endpoints are versioned under `/api/v1`. Interactive OpenAPI documentation is available at `/api/v1/docs` when `APP_ENV != production`.
 

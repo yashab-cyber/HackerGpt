@@ -345,5 +345,5 @@ async def download_report(
     return Response(
         content=data,
         media_type=mime_map.get(r.report_format, "application/octet-stream"),
-        headers={"Content-Disposition": f'attachment; filename="hackgpt-report-{r.id}.{r.report_format}"'},
+        headers={"Content-Disposition": f'attachment; filename="hackergpt-report-{r.id}.{r.report_format}"'},
     )

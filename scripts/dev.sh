@@ -3,17 +3,17 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/backend"
-export DATABASE_URL="${DATABASE_URL:-sqlite+aiosqlite:///${ROOT_DIR}/hackgpt.db}"
+export DATABASE_URL="${DATABASE_URL:-sqlite+aiosqlite:///${ROOT_DIR}/hackergpt.db}"
 export SECRET_KEY="${SECRET_KEY:-dev-only-secret-key-replace-in-production-9f8e7d6c5b4a}"
 
-echo "[HackGPT] Running database migrations..."
+echo "[HackerGPT] Running database migrations..."
 (cd "${ROOT_DIR}/backend" && alembic upgrade head)
 
-echo "[HackGPT] Starting backend on http://127.0.0.1:8000 ..."
+echo "[HackerGPT] Starting backend on http://127.0.0.1:8000 ..."
 (cd "${ROOT_DIR}/backend" && uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload) &
 BACK_PID=$!
 
-echo "[HackGPT] Starting frontend on http://127.0.0.1:3000 ..."
+echo "[HackerGPT] Starting frontend on http://127.0.0.1:3000 ..."
 (cd "${ROOT_DIR}/frontend" && npm run dev) &
 FRONT_PID=$!
 

@@ -1,4 +1,4 @@
-# HackGPT Deployment Guide
+# HackerGPT Deployment Guide
 
 ## Prerequisites
 
@@ -35,5 +35,5 @@ cd backend && alembic upgrade head
 
 ```bash
 DATABASE_URL="$POSTGRES_URL" ./scripts/backup_db.sh
-gunzip -c backups/hackgpt_*.sql.gz | psql "$POSTGRES_URL_SYNC"
+gunzip -c backups/hackergpt_*.sql.gz | psql "$POSTGRES_URL_SYNC"
 ```

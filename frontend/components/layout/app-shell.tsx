@@ -87,7 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex items-center justify-center bg-[#06090c]">
         <div className="flex items-center gap-3 text-sm text-[#8b9bb0] font-mono">
           <span className="w-2.5 h-2.5 rounded-full bg-[#22ff88] animate-pulse" />
-          Initializing HackGPT Console...
+          Initializing HackerGPT Console...
         </div>
       </div>
     );
@@ -98,8 +98,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="h-16 px-5 flex items-center justify-between border-b border-[#19222d]">
         <Link href="/" className="flex items-center gap-2.5 group">
           <img
-            src="/hackgpt-logo.png"
-            alt="HackGPT logo"
+            src="/hackergpt-logo.png"
+            alt="HackerGPT logo"
             className="w-9 h-9 object-contain shrink-0"
           />
           <div>

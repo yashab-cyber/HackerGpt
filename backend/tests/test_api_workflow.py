@@ -88,7 +88,7 @@ async def test_full_authorized_assessment_workflow_and_reports(client, loopback_
         if fmt == "pdf":
             assert dl.content.startswith(b"%PDF-")
         elif fmt == "html":
-            assert b"HackGPT Authorized Security Assessment Report" in dl.content
+            assert b"HackerGPT Authorized Security Assessment Report" in dl.content
         elif fmt == "json":
             parsed = json.loads(dl.content)
             assert parsed["metrics"]["total_findings"] >= 4

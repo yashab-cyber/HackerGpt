@@ -113,7 +113,7 @@ export default function ReportsPage() {
                 <Button
                   size="sm"
                   variant="secondary"
-                  onClick={() => downloadAuthenticated(`/reports/${r.id}/download`, `hackgpt-report-${r.id}.${r.report_format}`)}
+                  onClick={() => downloadAuthenticated(`/reports/${r.id}/download`, `hackergpt-report-${r.id}.${r.report_format}`)}
                 >
                   <FileDown className="w-3.5 h-3.5" /> Download
                 </Button>

@@ -1,1 +1,1 @@
-"""HackGPT background workers package."""
+"""HackerGPT background workers package."""

@@ -182,7 +182,7 @@ export default function AssistantPage() {
           <div className="flex items-center gap-2.5">
             <Bot className="w-5 h-5 text-[#22ff88]" />
             <div>
-              <div className="text-sm font-semibold text-white">HackGPT AI Security Assistant</div>
+              <div className="text-sm font-semibold text-white">HackerGPT AI Security Assistant</div>
               <div className="text-[11px] font-mono text-[#8b9bb0]">
                 Tool executions are displayed separately from AI reasoning
               </div>

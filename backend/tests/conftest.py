@@ -10,12 +10,12 @@ from sqlalchemy.pool import StaticPool
 
 # Set isolated test environment BEFORE importing app modules
 os.environ["APP_ENV"] = "testing"
-os.environ["SECRET_KEY"] = "test-secret-key-for-hackgpt-pytest-suite-0123456789abcdef"
+os.environ["SECRET_KEY"] = "test-secret-key-for-hackergpt-pytest-suite-0123456789abcdef"
 os.environ["ALLOW_LOCAL_TARGETS"] = "true"
 os.environ["LLM_PROVIDER"] = "none"
 os.environ["OPENAI_API_KEY"] = ""
 os.environ["ANTHROPIC_API_KEY"] = ""
-os.environ["ARTIFACT_STORAGE_PATH"] = tempfile.mkdtemp(prefix="hackgpt_test_artifacts_")
+os.environ["ARTIFACT_STORAGE_PATH"] = tempfile.mkdtemp(prefix="hackergpt_test_artifacts_")
 
 from app.core.config import get_settings  # noqa: E402
 from app.core.database import get_db  # noqa: E402

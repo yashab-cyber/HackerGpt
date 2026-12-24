@@ -1,1 +1,1 @@
-"""Pydantic v2 request and response schemas for HackGPT."""
+"""Pydantic v2 request and response schemas for HackerGPT."""

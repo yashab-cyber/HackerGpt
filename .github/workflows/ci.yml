@@ -1,4 +1,4 @@
-name: HackGPT CI
+name: HackerGPT CI
 
 on:
   push:

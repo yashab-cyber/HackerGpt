@@ -294,7 +294,7 @@ async def _run_http_probe(
         timeout=httpx.Timeout(12.0),
         follow_redirects=False,
         verify=True,
-        headers={"User-Agent": "HackGPT-Authorized-Assessment/1.0"},
+        headers={"User-Agent": "HackerGPT-Authorized-Assessment/1.0"},
     ) as client:
         for candidate_url in start_urls:
             current_url = candidate_url
@@ -485,7 +485,7 @@ async def _run_tls_inspect(target: str, params: dict[str, Any]) -> ToolExecution
 
 
 class ToolExecutionService:
-    """Centralized gatekeeper and executor for all HackGPT tools."""
+    """Centralized gatekeeper and executor for all HackerGPT tools."""
 
     async def execute(
         self,

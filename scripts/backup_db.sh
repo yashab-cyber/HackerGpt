@@ -10,6 +10,6 @@ if [[ -z "${DATABASE_URL:-}" ]]; then
   exit 1
 fi
 
-OUT_FILE="${BACKUP_DIR}/hackgpt_${TIMESTAMP}.sql.gz"
+OUT_FILE="${BACKUP_DIR}/hackergpt_${TIMESTAMP}.sql.gz"
 pg_dump "${DATABASE_URL/+asyncpg/}" | gzip > "${OUT_FILE}"
 echo "Backup written to ${OUT_FILE}"

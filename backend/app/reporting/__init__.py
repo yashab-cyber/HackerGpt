@@ -1,1 +1,1 @@
-"""Reporting engine for HackGPT."""
+"""Reporting engine for HackerGPT."""

@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-RUN groupadd --system hackgpt && useradd --system --gid hackgpt --create-home hackgpt
+RUN groupadd --system hackergpt && useradd --system --gid hackergpt --create-home hackergpt
 
 WORKDIR /app
 
@@ -14,9 +14,9 @@ RUN pip install --upgrade pip && pip install -r backend/requirements.txt
 COPY backend/ ./backend/
 COPY workers/ ./workers/
 
-RUN mkdir -p /app/storage/artifacts && chown -R hackgpt:hackgpt /app/storage
+RUN mkdir -p /app/storage/artifacts && chown -R hackergpt:hackergpt /app/storage
 
-USER hackgpt
+USER hackergpt
 WORKDIR /app/backend
 
 EXPOSE 8000

@@ -22,8 +22,8 @@ def _get_fernet() -> Fernet:
     hkdf = HKDF(
         algorithm=hashes.SHA256(),
         length=32,
-        salt=b"hackgpt-fernet-v1-salt",
-        info=b"hackgpt-secrets-at-rest",
+        salt=b"hackergpt-fernet-v1-salt",
+        info=b"hackergpt-secrets-at-rest",
     )
     derived = base64.urlsafe_b64encode(hkdf.derive(settings.SECRET_KEY.encode("utf-8")))
     return Fernet(derived)

@@ -1,1 +1,1 @@
-"""HackGPT backend package."""
+"""HackerGPT backend package."""

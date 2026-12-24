@@ -1,33 +1,33 @@
 <div align="center">
 
-<img src="frontend/public/hackgpt-logo.png" alt="HackGPT Logo" width="160" />
+<img src="frontend/public/hackergpt-logo.png" alt="HackerGPT Logo" width="160" />
 
-# HackGPT
+# HackerGPT
 
 ### Authorized AI-Powered Security Assessment & Vulnerability Management Platform
 
 **CA:** Soon available
 
 ![Version](https://img.shields.io/badge/Version-v2.0.0-22ff88?style=flat-square&labelColor=0c1117)
-[![Website](https://img.shields.io/badge/Website-yashab--cyber.github.io%2FHackGpt2-22ff88?style=flat-square&labelColor=0c1117)](https://yashab-cyber.github.io/HackGpt2/)
+[![Website](https://img.shields.io/badge/Website-yashab--cyber.github.io%2FHackerGpt-22ff88?style=flat-square&labelColor=0c1117)](https://yashab-cyber.github.io/HackerGpt/)
 ![Backend](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python%203.12%2B-10b981?style=flat-square&labelColor=0c1117)
 ![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015%20%7C%20TypeScript-38bdf8?style=flat-square&labelColor=0c1117)
 ![Database](https://img.shields.io/badge/DB-PostgreSQL%20%7C%20SQLite-60a5fa?style=flat-square&labelColor=0c1117)
 ![License](https://img.shields.io/badge/License-MIT-e2e8f0?style=flat-square&labelColor=0c1117)
 
-**[Live Website](https://yashab-cyber.github.io/HackGpt2/) · [Release v2.0.0](https://github.com/yashab-cyber/HackGpt2/releases/tag/v2.0.0) · [Architecture](docs/architecture/ARCHITECTURE.md) · [API Reference](docs/api/API.md) · [Deployment Guide](docs/deployment/DEPLOYMENT.md) · [Security Model](docs/security/SECURITY.md) · [Changelog](CHANGELOG.md)**
+**[Live Website](https://yashab-cyber.github.io/HackerGpt/) · [Release v2.0.0](https://github.com/yashab-cyber/HackerGpt/releases/tag/v2.0.0) · [Architecture](docs/architecture/ARCHITECTURE.md) · [API Reference](docs/api/API.md) · [Deployment Guide](docs/deployment/DEPLOYMENT.md) · [Security Model](docs/security/SECURITY.md) · [Changelog](CHANGELOG.md)**
 
 </div>
 
 ---
 
-> **Authorized Use Only:** HackGPT is built strictly for authorized security assessments, defensive AppSec reviews, bug bounty programs, and controlled lab environments. It enforces explicit authorization attestation, strict scope allowlists, SSRF/metadata blocking, human approval gates for active testing, non-destructive validation defaults, and full audit logging. Do not run HackGPT against any system without explicit written permission.
+> **Authorized Use Only:** HackerGPT is built strictly for authorized security assessments, defensive AppSec reviews, bug bounty programs, and controlled lab environments. It enforces explicit authorization attestation, strict scope allowlists, SSRF/metadata blocking, human approval gates for active testing, non-destructive validation defaults, and full audit logging. Do not run HackerGPT against any system without explicit written permission.
 
 ---
 
 ## Overview
 
-HackGPT combines a dark-first Next.js security operations dashboard, a multi-tenant FastAPI backend with RBAC and TOTP MFA, a provider-independent AI agent orchestrator, an allowlisted security tool execution framework, vulnerability intelligence integrations (NIST NVD, CISA KEV, MITRE CWE, CVSS v3.1), safe non-destructive validation, and multi-format reporting (PDF, HTML, JSON, CSV).
+HackerGPT combines a dark-first Next.js security operations dashboard, a multi-tenant FastAPI backend with RBAC and TOTP MFA, a provider-independent AI agent orchestrator, an allowlisted security tool execution framework, vulnerability intelligence integrations (NIST NVD, CISA KEV, MITRE CWE, CVSS v3.1), safe non-destructive validation, and multi-format reporting (PDF, HTML, JSON, CSV).
 
 Key design principles:
 - **Real integrations, zero fake data:** Dashboard KPIs, assets, findings, evidence, and reports come directly from PostgreSQL/SQLite. Missing scanner binaries or unconfigured LLM API keys are reported accurately instead of simulated.
@@ -146,7 +146,7 @@ Services:
 # Backend
 cd backend
 pip install -r requirements.txt
-export DATABASE_URL="sqlite+aiosqlite:///./hackgpt.db"
+export DATABASE_URL="sqlite+aiosqlite:///./hackergpt.db"
 export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
 alembic upgrade head
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
@@ -163,7 +163,7 @@ Or run both together with `./scripts/dev.sh`.
 
 ## AI Provider Configuration
 
-HackGPT never hardcodes API keys. Configure providers via `.env` or encrypted per-organization settings under **Integrations**:
+HackerGPT never hardcodes API keys. Configure providers via `.env` or encrypted per-organization settings under **Integrations**:
 
 | Variable | Description |
 |----------|-------------|
@@ -201,7 +201,7 @@ Verified on initial v2.0.0 release build:
 - `pytest`: **15/15 passed** (**70% coverage**), covering auth/MFA/API-keys/RBAC/multi-tenant isolation, scope/SSRF/metadata blocking, XXE rejection, scanner parsers, tool registry probing, allowlist/approval gates, prompt-injection guards, CVSS v3.1 reference vectors, encrypted secrets, and an end-to-end loopback assessment producing PDF/HTML/JSON/CSV reports.
 - `next build` (`Next.js 15.5.31`): compiled cleanly, TypeScript valid, **15/15 routes** generated.
 
-> **Environment note:** Docker Compose runtime, live PostgreSQL/Redis/Celery services, live external LLM/NVD/KEV API calls, and Playwright browser execution (`frontend/e2e/hackgpt.spec.ts`) were not executed in the local build environment without Docker/Redis/external keys.
+> **Environment note:** Docker Compose runtime, live PostgreSQL/Redis/Celery services, live external LLM/NVD/KEV API calls, and Playwright browser execution (`frontend/e2e/hackergpt.spec.ts`) were not executed in the local build environment without Docker/Redis/external keys.
 
 ---
 

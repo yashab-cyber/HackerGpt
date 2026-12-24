@@ -1,4 +1,4 @@
-"""Normalize parsed scanner outputs into HackGPT unified finding dicts."""
+"""Normalize parsed scanner outputs into HackerGPT unified finding dicts."""
 
 from typing import Any
 

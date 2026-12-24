@@ -1,4 +1,4 @@
-# HackGPT Security Architecture
+# HackerGPT Security Architecture
 
 ## Security Controls
 

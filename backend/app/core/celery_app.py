@@ -5,7 +5,7 @@ from app.core.config import get_settings
 settings = get_settings()
 
 celery_app = Celery(
-    "hackgpt",
+    "hackergpt",
     broker=settings.CELERY_BROKER_URL or "memory://",
     backend=settings.CELERY_RESULT_BACKEND or "cache+memory://",
     include=["workers.tasks.assessment_tasks"],

@@ -1,4 +1,4 @@
-"""Six specialized HackGPT agents executing real, scope-enforced assessments."""
+"""Six specialized HackerGPT agents executing real, scope-enforced assessments."""
 
 import hashlib
 import json
@@ -989,7 +989,7 @@ async def run_reporting_agent(
         }
         for a in assets
     ]
-    report_title = title or f"HackGPT Security Assessment — {assessment.name}"
+    report_title = title or f"HackerGPT Security Assessment — {assessment.name}"
     raw_bytes, mime, exec_summary, metrics = generate_report_bytes(
         report_format=report_format,
         title=report_title,
@@ -1156,7 +1156,7 @@ async def generate_assessment_plan(
             action_type="active_security_testing",
             risk_level="active",
             title=f"Approve active testing plan for {assessment.primary_target}",
-            rationale="Active network/web checks require explicit human sign-off under HackGPT safety policy.",
+            rationale="Active network/web checks require explicit human sign-off under HackerGPT safety policy.",
             payload_json=json.dumps({"tools": [s["tool_id"] for s in steps if s["requires_approval"]]}),
             status="pending",
         )

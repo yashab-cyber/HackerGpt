@@ -14,7 +14,7 @@ interface AuthState {
   hydrate: () => void;
 }
 
-const STORAGE_KEY = "hackgpt_session_v1";
+const STORAGE_KEY = "hackergpt_session_v1";
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,

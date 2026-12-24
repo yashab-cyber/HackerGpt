@@ -1,4 +1,4 @@
-"""Celery tasks delegating authorized HackGPT assessments to the async orchestrator."""
+"""Celery tasks delegating authorized HackerGPT assessments to the async orchestrator."""
 
 import asyncio
 import uuid
@@ -8,7 +8,7 @@ from app.core.database import AsyncSessionLocal
 from app.models.assessment import Assessment
 
 
-@celery_app.task(name="hackgpt.run_recon", bind=True, max_retries=0)
+@celery_app.task(name="hackergpt.run_recon", bind=True, max_retries=0)
 def task_run_recon(self, assessment_id: str, user_id: str | None = None) -> dict:
     async def _run():
         from app.agents.pipeline import run_recon_agent
@@ -22,7 +22,7 @@ def task_run_recon(self, assessment_id: str, user_id: str | None = None) -> dict
     return asyncio.run(_run())
 
 
-@celery_app.task(name="hackgpt.run_intel", bind=True, max_retries=0)
+@celery_app.task(name="hackergpt.run_intel", bind=True, max_retries=0)
 def task_run_intel(self, assessment_id: str) -> dict:
     async def _run():
         from app.agents.pipeline import run_intel_agent
