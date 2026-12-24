@@ -98,9 +98,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="h-16 px-5 flex items-center justify-between border-b border-[#19222d]">
         <Link href="/" className="flex items-center gap-2.5 group">
           <img
-            src="/hackergpt-logo.png"
+            src="/hackergpt-main-logo.jpg"
             alt="HackerGPT logo"
-            className="w-10 h-10 object-contain shrink-0"
+            className="w-10 h-10 rounded-lg object-contain shrink-0"
           />
           <div>
             <div className="text-sm font-bold tracking-wide text-white leading-none">

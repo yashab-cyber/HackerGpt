@@ -51,7 +51,7 @@ export default function LoginPage() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(34,255,136,0.08),transparent_45%)] pointer-events-none" />
       <Card className="w-full max-w-md relative z-10 p-7 border-[#223040]">
         <div className="flex items-center gap-3 mb-6">
-          <img src="/hackergpt-logo.png" alt="HackerGPT logo" className="w-12 h-12 object-contain shrink-0" />
+          <img src="/hackergpt-main-logo.jpg" alt="HackerGPT logo" className="w-12 h-12 rounded-xl object-contain shrink-0" />
           <div>
             <h1 className="text-xl font-bold text-white tracking-tight">
               Hacker<span className="text-[#22ff88]">GPT</span>

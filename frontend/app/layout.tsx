@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description:
     "AI-powered penetration testing assistant, attack surface inventory, vulnerability intelligence, safe validation, and professional security reporting.",
   icons: {
-    icon: "/hackergpt-logo.png",
-    apple: "/hackergpt-logo.png",
+    icon: "/hackergpt-main-logo.jpg",
+    apple: "/hackergpt-main-logo.jpg",
   },
 };
 
