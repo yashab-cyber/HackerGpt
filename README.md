@@ -6,7 +6,7 @@
 
 ### Authorized AI-Powered Security Assessment & Vulnerability Management Platform
 
-**CA:** `DX9mYoFNgkg8s978xW7Wgkdo7Kad5CiNuCVfb7gDpump`
+**CA:** Soon available
 
 ![Version](https://img.shields.io/badge/Version-v2.0.0-22ff88?style=flat-square&labelColor=0c1117)
 [![Website](https://img.shields.io/badge/Website-yashab--cyber.github.io%2FHackGpt2-22ff88?style=flat-square&labelColor=0c1117)](https://yashab-cyber.github.io/HackGpt2/)
