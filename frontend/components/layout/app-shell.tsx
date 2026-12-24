@@ -100,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <img
             src="/hackergpt-logo.png"
             alt="HackerGPT logo"
-            className="h-9 w-auto rounded-md object-contain shrink-0"
+            className="w-10 h-10 object-contain shrink-0"
           />
           <div>
             <div className="text-sm font-bold tracking-wide text-white leading-none">

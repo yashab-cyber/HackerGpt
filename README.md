@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/yashab-cyber/HackerGpt/main/frontend/public/hackergpt-logo.png?v=2" alt="HackerGPT Logo" width="320" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yashab-cyber/HackerGpt/main/frontend/public/hackergpt-logo.png?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/yashab-cyber/HackerGpt/main/frontend/public/hackergpt-logo-light.png?v=3" />
+  <img src="https://raw.githubusercontent.com/yashab-cyber/HackerGpt/main/frontend/public/hackergpt-logo.png?v=3" alt="HackerGPT Logo" width="220" />
+</picture>
 
 # HackerGPT
 
