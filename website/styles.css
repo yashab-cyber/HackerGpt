@@ -84,8 +84,9 @@ code, pre {
 }
 
 .brand-logo {
-  width: 36px;
+  width: auto;
   height: 36px;
+  border-radius: 6px;
   object-fit: contain;
 }
 
@@ -283,8 +284,8 @@ code, pre {
 
 .logo-showcase {
   position: relative;
-  width: 220px;
-  height: 220px;
+  width: 280px;
+  height: 196px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,19 +294,19 @@ code, pre {
 .logo-ring {
   position: absolute;
   inset: 0;
-  border-radius: 28px;
-  background: linear-gradient(145deg, rgba(34, 255, 136, 0.14), rgba(13, 19, 27, 0.95));
-  border: 1px solid rgba(34, 255, 136, 0.32);
-  box-shadow: 0 20px 60px -20px rgba(34, 255, 136, 0.25);
+  border-radius: 20px;
+  background: #000;
+  border: 1px solid rgba(34, 255, 136, 0.35);
+  box-shadow: 0 20px 60px -20px rgba(34, 255, 136, 0.3);
 }
 
 .hero-logo {
   position: relative;
   z-index: 1;
-  width: 178px;
-  height: 178px;
+  width: 264px;
+  height: 176px;
+  border-radius: 14px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
 }
 
 .stack-card {
@@ -778,8 +779,9 @@ code, pre {
 }
 
 .footer-logo {
-  width: 36px;
-  height: 36px;
+  width: auto;
+  height: 38px;
+  border-radius: 6px;
   object-fit: contain;
 }
 

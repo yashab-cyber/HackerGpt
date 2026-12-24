@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="frontend/public/hackergpt-logo.png" alt="HackerGPT Logo" width="160" />
+<img src="frontend/public/hackergpt-logo.png" alt="HackerGPT Logo" width="320" />
 
 # HackerGPT
 
